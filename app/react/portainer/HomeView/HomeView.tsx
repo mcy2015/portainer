@@ -58,7 +58,7 @@ export function HomeView() {
   }, [params, setConnectingToEdgeEndpoint, router, clearStore]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col max-[991.98px]:min-h-0">
       <PageHeader
         reload
         title="Home"

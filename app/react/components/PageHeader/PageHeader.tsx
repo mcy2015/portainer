@@ -1,8 +1,10 @@
 import { useRouter } from '@uirouter/react';
 import { PropsWithChildren } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { useStore } from 'zustand';
 
 import { dispatchCacheRefreshEvent } from '@/portainer/services/http-request.helper';
+import { sidebarStore } from '@/react/sidebar/sidebarStore';
 
 import { VerticalSeparator } from '../VerticalSeparator';
 import { Button } from '../buttons';
@@ -38,13 +40,19 @@ export function PageHeader({
   children,
 }: PropsWithChildren<Props>) {
   const router = useRouter();
+  // on mobile the sidebar is a drawer opened from the bottom tab bar: no toggle button in the page header
+  const isMobile = useStore(sidebarStore, (state) => state.isMobile);
 
   return (
     <>
       <HeaderContainer id={id}>
         <div className="flex min-w-0 items-center">
-          <SidebarToggleButton />
-          <VerticalSeparator />
+          {!isMobile && (
+            <>
+              <SidebarToggleButton />
+              <VerticalSeparator />
+            </>
+          )}
           <Breadcrumbs breadcrumbs={breadcrumbs} />
         </div>
         <HeaderTitle />

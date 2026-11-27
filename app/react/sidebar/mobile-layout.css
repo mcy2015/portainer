@@ -1,0 +1,45 @@
+/*
+ * Mobile layout (< 992px, see mobile-layout.ts): the sidebar becomes a drawer and
+ * navigation is done from the bottom tab bar (MobileTabBar).
+ * Imported by Sidebar.tsx so it is part of the main stylesheet.
+ */
+
+:root {
+  /* height of the bottom tab bar without the device safe area; 0 on desktop */
+  --mobile-tabbar-height: 0px;
+  --mobile-drawer-width: min(300px, 85vw);
+}
+
+@media only screen and (max-width: 991.98px) {
+  :root {
+    --mobile-tabbar-height: 56px;
+  }
+
+  /* keep the last elements of every page reachable above the tab bar
+     (pages without a sidebar - login, logout, setup - have no tab bar) */
+  html.mobile-tabbar-present #content-wrapper {
+    padding-bottom: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* the page behind the open drawer cannot scroll; on <html>, because html's own
+   overflow stops a body lock from reaching the viewport and a clipped body would reset the scroll position */
+html.mobile-drawer-open {
+  overflow: hidden;
+}
+
+/* Bootstrap 3 adds a 1px #ddd border around .table-responsive below 768px, which clashes with the widget corners */
+@media only screen and (max-width: 767px) {
+  .widget .table-responsive {
+    border: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* bootstrap-override.css pins .modal-dialog to 450px, wider than a phone */
+@media only screen and (max-width: 479px) {
+  .modal .modal-dialog {
+    width: auto;
+    margin: 10px;
+  }
+}

@@ -1,6 +1,8 @@
 .actionBar {
   /* Match the sidebar offset - uses the same CSS variable as the page-wrapper */
+  right: 0;
   left: var(--sidebar-closed-width, 72px);
+  bottom: 0;
 
   /* Must match sidebar transition exactly: all 0.4s ease 0s */
   transition: all 0.4s ease 0s;
@@ -10,4 +12,17 @@
 /* When sidebar is open, adjust the left position using global class */
 :global(#page-wrapper.open) .actionBar {
   left: var(--sidebar-width, 300px);
+}
+
+/* Mobile layout: full width, above the bottom tab bar (see mobile-layout.ts).
+   `#page-wrapper.open` can still be set on mobile, so both selectors are overridden. */
+@media only screen and (max-width: 991.98px) {
+  .actionBar,
+  :global(#page-wrapper.open) .actionBar {
+    right: auto;
+    /* pinned to the viewport, not the containing block: page overflow would otherwise push the footer off screen (see useAppViewport.ts) */
+    width: var(--app-viewport-width, 100%);
+    left: 0;
+    bottom: calc(100% - var(--app-viewport-height, 100%) + var(--mobile-tabbar-height, 0px) + env(safe-area-inset-bottom, 0px));
+  }
 }

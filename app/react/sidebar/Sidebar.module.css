@@ -62,3 +62,50 @@
 .nav-list-container::-webkit-scrollbar-track {
   @apply !bg-transparent;
 }
+
+/* Mobile layout (max-width 991.98px, see mobile-layout.ts) */
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  z-index: 45;
+  /* the viewport size, not the containing block: page overflow would otherwise grow the overlay (see useAppViewport.ts) */
+  width: var(--app-viewport-width, 100%);
+  height: var(--app-viewport-height, 100%);
+  border: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/*
+ * On mobile the sidebar is a drawer and the page always gets the full width.
+ * Every rule keyed on #page-wrapper.open must be overridden here: the desktop `isOpen`
+ * preference survives resizing, so `.open` can still be on #page-wrapper.
+ * This block must stay after the desktop rules above (same specificity, later wins).
+ */
+@media only screen and (max-width: 991.98px) {
+  :global(#page-wrapper),
+  :global(#page-wrapper.open) {
+    --sidebar-closed-width: 0px;
+    padding-left: 0;
+  }
+
+  :global(#page-wrapper.open) .root,
+  .root {
+    width: var(--mobile-drawer-width, 300px);
+  }
+
+  .root {
+    /* the viewport height (not resized by the Android Chrome URL bar, not grown by page overflow) */
+    height: var(--app-viewport-height, 100dvh);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+
+  .root.mobileOpen {
+    z-index: 46;
+    transform: translateX(0);
+  }
+}

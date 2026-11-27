@@ -46,7 +46,7 @@ export function InitEdgeView() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
+    <div className="flex min-h-screen flex-col items-center justify-center max-[991.98px]:min-h-0">
       <div className="container">
         <div className="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
           <Widget>

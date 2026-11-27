@@ -1,0 +1,35 @@
+.root {
+  position: fixed;
+  right: auto;
+  /* pinned to the viewport, not the containing block: page overflow would otherwise push the bar off screen (see useAppViewport.ts) */
+  bottom: calc(100% - var(--app-viewport-height, 100%));
+  left: 0;
+  z-index: 30;
+  width: var(--app-viewport-width, 100%);
+  height: calc(var(--mobile-tabbar-height, 56px) + env(safe-area-inset-bottom, 0px));
+  /* keep the tabs out of the Android gesture area */
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 168px;
+  padding: 0 4px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

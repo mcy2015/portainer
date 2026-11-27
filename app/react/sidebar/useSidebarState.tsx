@@ -4,16 +4,18 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useReducer,
 } from 'react';
 import angular, { IScope } from 'angular';
-import _ from 'lodash';
+import { useStore } from 'zustand';
 
-import { sidebarStore } from './sidebarStore';
-
-// using bootstrap breakpoint - https://getbootstrap.com/docs/5.0/layout/breakpoints/#min-width
-const mobileWidth = 992;
+import {
+  selectIsSidebarDocked,
+  selectIsSidebarExpanded,
+  sidebarStore,
+} from './sidebarStore';
+import { useAppViewport } from './useAppViewport';
+import { useSyncMobileLayout } from './useMobileLayout';
 
 interface State {
   isOpen: boolean;
@@ -34,32 +36,14 @@ export function useSidebarState() {
 }
 
 export function SidebarProvider({ children }: { children: React.ReactNode }) {
-  const { isOpen, toggle, setOpen } = sidebarStore();
-  const prevIsOpen = useRef<boolean | null>(null);
+  const isOpen = useStore(sidebarStore, selectIsSidebarExpanded);
+  const isDocked = useStore(sidebarStore, selectIsSidebarDocked);
+  const toggle = useStore(sidebarStore, (state) => state.toggle);
 
-  useUpdateAngularService(isOpen);
+  useSyncMobileLayout();
+  useAppViewport();
 
-  useEffect(() => {
-    if (window.ddExtension) {
-      return undefined;
-    }
-
-    const onResize = _.debounce(() => {
-      const currentIsOpen = sidebarStore.getState().isOpen;
-      if (isMobile()) {
-        if (currentIsOpen) {
-          prevIsOpen.current = currentIsOpen;
-          setOpen(false);
-        }
-      } else if (prevIsOpen.current !== null) {
-        setOpen(prevIsOpen.current);
-        prevIsOpen.current = null;
-      }
-    }, 50);
-
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [setOpen]);
+  useUpdateAngularService(isDocked);
 
   const state = useMemo(() => ({ isOpen, toggle }), [isOpen, toggle]);
 
@@ -96,7 +80,7 @@ export function AngularSidebarService($rootScope: IScope) {
   return { isSidebarOpen, setIsOpen };
 }
 
-function useUpdateAngularService(isOpen: boolean) {
+function useUpdateAngularService(isDocked: boolean) {
   useEffect(() => {
     // to sync "outside state" - for angularjs
     const $injector = angular.element(document).injector();
@@ -104,12 +88,8 @@ function useUpdateAngularService(isOpen: boolean) {
       /* @ngInject */ (
         SidebarService: ReturnType<typeof AngularSidebarService>
       ) => {
-        SidebarService.setIsOpen(isOpen);
+        SidebarService.setIsOpen(isDocked);
       }
     );
-  }, [isOpen]);
-}
-
-function isMobile() {
-  return window.innerWidth < mobileWidth;
+  }, [isDocked]);
 }
