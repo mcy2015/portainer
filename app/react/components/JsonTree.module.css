@@ -1,5 +1,8 @@
 /* json-tree override */
 .json-tree {
+  /* long values (hashes, paths) must not widen the page: scroll the tree instead */
+  max-width: 100%;
+  overflow-x: auto;
   font-size: 13px;
   color: var(--blue-5);
 }

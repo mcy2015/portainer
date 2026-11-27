@@ -5,5 +5,6 @@ interface Props {
 }
 
 export function HeaderStats({ children }: Props) {
-  return <div className="flex items-stretch gap-3">{children}</div>;
+  // wraps on phones: the header row itself wraps too (ResourceDetailHeader)
+  return <div className="flex flex-wrap items-stretch gap-3">{children}</div>;
 }

@@ -22,8 +22,8 @@ export function TableTitle({
   return (
     <>
       <div className={clsx('toolBar flex-col', className)} id={id}>
-        <div className="flex w-full items-center gap-1 p-0">
-          <h2 className="toolBarTitle m-0 text-base">
+        <div className="flex w-full items-center gap-1 p-0 max-md:flex-wrap max-md:gap-2">
+          <h2 className="toolBarTitle m-0 text-base max-md:w-full">
             {icon && (
               <div className="widget-icon">
                 <Icon icon={icon} className="space-right" />

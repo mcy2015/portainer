@@ -314,6 +314,19 @@
   background: none;
 }
 
+/* phones: the toolbar wraps - title, then the search box on its own row, then the actions */
+@media only screen and (max-width: 767px) {
+  .datatable .toolBar .toolBarTitle {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .toolBar .searchBar {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
 /* Multiple Tables in a row */
 .table-row-container {
   display: flex;

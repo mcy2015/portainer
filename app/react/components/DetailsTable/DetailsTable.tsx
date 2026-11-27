@@ -16,7 +16,7 @@ export function DetailsTable({
   children,
 }: PropsWithChildren<Props>) {
   return (
-    <table className={clsx('table', className)} data-cy={dataCy}>
+    <table className={clsx('details-table table', className)} data-cy={dataCy}>
       {headers.length > 0 && (
         <thead>
           <tr>

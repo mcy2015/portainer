@@ -53,7 +53,7 @@ export function EnvironmentCard({
     <div className="relative border-0 border-b border-solid border-gray-5 th-highcontrast:border-white th-dark:border-gray-9">
       <BlocklistItem
         as={hasDashboardRoute ? Link : 'button'}
-        className="!m-0 flex flex-wrap gap-4 !border-none !pr-14 md:flex-nowrap"
+        className="!m-0 flex flex-wrap gap-4 !border-none !pr-14 max-md:!pr-4 md:flex-nowrap"
         onClick={hasDashboardRoute ? onClickBrowse : undefined}
         aria-disabled={!hasDashboardRoute}
         to={dashboardRoute.to}
@@ -111,7 +111,8 @@ export function EnvironmentCard({
       Buttons are extracted out of the main button because it causes errors with react and accessibility issues
       see https://stackoverflow.com/questions/66409964/warning-validatedomnesting-a-cannot-appear-as-a-descendant-of-a
       */}
-      <div className="absolute inset-y-0 right-0 flex w-56 justify-end">
+      {/* buttons overlap the card on desktop; on phones there is no room, they move below the content */}
+      <div className="absolute inset-y-0 right-0 flex w-56 justify-end max-md:static max-md:w-full max-md:pb-2 max-md:pr-2">
         <EditButtons environment={environment} />
       </div>
     </div>

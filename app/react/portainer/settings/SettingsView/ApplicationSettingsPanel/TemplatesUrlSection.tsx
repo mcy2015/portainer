@@ -27,7 +27,10 @@ export function TemplatesUrlSection() {
             for more details.
           </p>
           <p>
-            The default value is <a href={DEFAULT_URL}>{DEFAULT_URL}</a>
+            The default value is{' '}
+            <a href={DEFAULT_URL} className="max-md:break-all">
+              {DEFAULT_URL}
+            </a>
           </p>
         </div>
       </div>

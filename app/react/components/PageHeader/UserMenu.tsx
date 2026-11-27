@@ -39,7 +39,7 @@ export function UserMenu() {
           <UserIcon className="lucide" />
         </div>
         {user && <span className="max-md:hidden">{user.Username}</span>}
-        <ChevronDown className={styles.arrowDown} />
+        <ChevronDown className={clsx(styles.arrowDown, 'max-md:hidden')} />
       </MenuButton>
 
       <MenuList

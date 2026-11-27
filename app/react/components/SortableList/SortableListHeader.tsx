@@ -41,7 +41,8 @@ export function SortableListHeader<TSortKey extends string>({
     <div
       className={clsx(
         'flex flex-wrap items-center justify-between gap-3 px-5 py-3',
-        'bg-gray-2 th-highcontrast:bg-black th-dark:bg-gray-iron-10'
+        'bg-gray-2 th-highcontrast:bg-black th-dark:bg-gray-iron-10',
+        'max-md:flex-col max-md:items-stretch'
       )}
     >
       <SortByGroup
@@ -52,7 +53,7 @@ export function SortableListHeader<TSortKey extends string>({
         groupOptions={groupOptions}
         dataCy={`${dataCy}-sort`}
       />
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2 max-md:ml-0 max-md:flex-wrap">
         {headerButtons}
         <SearchBar
           value={searchTerm}
@@ -64,7 +65,8 @@ export function SortableListHeader<TSortKey extends string>({
             'bg-white py-2 pl-9 pr-3 text-sm text-gray-10 placeholder-gray-6',
             'focus:border-blue-6 focus:outline-none',
             'th-dark:border-gray-7 th-dark:bg-gray-iron-10 th-dark:text-white th-dark:placeholder-gray-7',
-            'th-highcontrast:border-white th-highcontrast:bg-black th-highcontrast:text-white th-highcontrast:placeholder-gray-4 th-highcontrast:focus:border-blue-8'
+            'th-highcontrast:border-white th-highcontrast:bg-black th-highcontrast:text-white th-highcontrast:placeholder-gray-4 th-highcontrast:focus:border-blue-8',
+            'max-md:w-full max-md:max-w-none max-md:flex-1'
           )}
         />
         {actionButton}

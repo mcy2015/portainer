@@ -11,7 +11,7 @@ export function HeaderTitle() {
   useHeaderContext();
 
   return (
-    <div className="flex items-center">
+    <div className="flex shrink-0 items-center">
       {isBE && <AskAILink />}
       <NotificationsMenu />
       <ContextHelp />

@@ -43,3 +43,60 @@ html.mobile-drawer-open {
     margin: 10px;
   }
 }
+
+@media only screen and (max-width: 767px) {
+  /* Bootstrap 3 button groups are a single non-wrapping row of floated buttons:
+     let them wrap and give every button its own corners */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .btn-group > .btn {
+    float: none;
+    margin-left: 0;
+    border-radius: 8px !important;
+  }
+
+  /* label / value detail tables without a header row stack on phones: the label above
+     its value, so hashes, names and commands get the full width */
+  .details-table:not(:has(thead)),
+  .details-table:not(:has(thead)) > tbody {
+    display: block;
+  }
+
+  .details-table:not(:has(thead)) > tbody > tr {
+    display: block;
+    /* datatable.css gives every table row a fixed height */
+    height: auto;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-widget);
+  }
+
+  .details-table:not(:has(thead)) > tbody > tr:last-child {
+    border-bottom: 0;
+  }
+
+  .details-table:not(:has(thead)) > tbody > tr > td {
+    display: block;
+    width: 100%;
+    padding: 0 20px;
+    border: 0;
+  }
+
+  .details-table:not(:has(thead)) > tbody > tr > td:first-child {
+    padding-bottom: 2px;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  /* server-provided panel layouts (motd) assume a desktop width */
+  .information-panel-content {
+    width: auto !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}

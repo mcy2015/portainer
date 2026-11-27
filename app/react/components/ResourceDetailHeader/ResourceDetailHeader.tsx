@@ -43,7 +43,7 @@ export function ResourceDetailHeader({
           </Alert>
         )}
         {!errorMessage && (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 max-md:flex-wrap">
             <HeaderIcon
               icon={icon}
               iconBackgroundClassName={iconBackgroundClassName}

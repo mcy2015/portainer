@@ -54,7 +54,7 @@ export function SimpleMode({
         data-cy="simple-environment-variable-fieldset"
       />
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button
           onClick={() =>
             onChange([...value, { name: '', value: '', needsDeletion: false }])

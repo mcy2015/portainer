@@ -21,12 +21,12 @@ export function InformationPanel({
   return (
     <Widget className="border-none">
       <WidgetBody className={bodyClassName}>
-        <div style={wrapperStyle}>
+        <div className="information-panel-content" style={wrapperStyle}>
           {title && (
-            <div className="form-section-title">
-              <span>{title}</span>
+            <div className="form-section-title flex items-center justify-between gap-3">
+              <span className="min-w-0 break-words">{title}</span>
               {!!onDismiss && (
-                <span className="small" style={{ float: 'right' }}>
+                <span className="small shrink-0">
                   <Button
                     color="link"
                     icon={X}
