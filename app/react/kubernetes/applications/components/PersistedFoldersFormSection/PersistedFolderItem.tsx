@@ -188,7 +188,7 @@ export function PersistedFolderItem({
         >
           <InputGroup.Addon>Volume</InputGroup.Addon>
           <Select<Option<string>>
-            className="w-[440px]"
+            className="w-[440px] max-md:w-full"
             size="sm"
             options={PVCOptions}
             value={PVCOptions.find(

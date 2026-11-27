@@ -55,7 +55,7 @@ export function YAMLInspector({
         height={expanded ? '800px' : '500px'}
         onChange={() => {}} // all kube yaml inspectors in CE are read only
       />
-      <div className="flex items-center justify-between py-5">
+      <div className="flex items-center justify-between py-5 max-md:flex-wrap">
         <Button
           icon={expanded ? Minus : Plus}
           data-cy={`expand-collapse-yaml-${identifier}`}

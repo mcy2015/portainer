@@ -52,7 +52,7 @@ export function SecretItemTabsWidget({
     },
     {
       name: (
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center gap-x-2 max-md:flex-wrap">
           Events
           {eventWarningCount >= 1 && (
             <Badge type="warnSecondary">

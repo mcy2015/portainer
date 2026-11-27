@@ -88,7 +88,7 @@ export function LoadBalancerServiceForm({
                 <Card.Body className="flex flex-col gap-y-3">
                   <div className="flex flex-grow flex-wrap justify-between gap-x-4 gap-y-1">
                     <div className="inline-flex min-w-min flex-grow basis-3/4 flex-wrap gap-2">
-                      <div className="flex min-w-min basis-1/4 flex-col">
+                      <div className="flex min-w-min basis-1/4 flex-col max-md:basis-full">
                         <ContainerPortInput
                           serviceIndex={serviceIndex}
                           portIndex={portIndex}
@@ -109,7 +109,7 @@ export function LoadBalancerServiceForm({
                         )}
                       </div>
 
-                      <div className="flex min-w-min basis-1/4 flex-col">
+                      <div className="flex min-w-min basis-1/4 flex-col max-md:basis-full">
                         <ServicePortInput
                           serviceIndex={serviceIndex}
                           portIndex={portIndex}
@@ -127,7 +127,7 @@ export function LoadBalancerServiceForm({
                           <FormError>{servicePortErrors.port}</FormError>
                         )}
                       </div>
-                      <div className="flex min-w-min basis-1/4 flex-col">
+                      <div className="flex min-w-min basis-1/4 flex-col max-md:basis-full">
                         <InputGroup size="small">
                           <InputGroup.Addon required>
                             Loadbalancer port

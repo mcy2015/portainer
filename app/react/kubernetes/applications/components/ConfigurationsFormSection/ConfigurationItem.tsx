@@ -43,8 +43,8 @@ export function ConfigurationItem({
 
   return (
     <div className="flex flex-col gap-y-2">
-      <div className="flex items-start gap-x-2 gap-y-2">
-        <div>
+      <div className="flex flex-wrap items-start gap-x-2 gap-y-2">
+        <div className="max-md:w-full">
           <InputGroup size="small" className="min-w-[250px]">
             <InputGroup.Addon>Name</InputGroup.Addon>
             <Select

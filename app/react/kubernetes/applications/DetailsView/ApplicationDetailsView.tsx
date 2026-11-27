@@ -55,7 +55,7 @@ export function ApplicationDetailsView() {
     },
     {
       name: (
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center gap-x-2 max-md:flex-wrap">
           Placement
           {hasPlacementWarning && (
             <Badge type="warnSecondary">

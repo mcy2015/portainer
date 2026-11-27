@@ -41,7 +41,7 @@ export function ApplicationAutoScalingTable({
         </TextTip>
       )}
       {appAutoScalar && (
-        <div className="mt-4 w-3/5">
+        <div className="mt-4 w-3/5 max-md:w-full">
           <table className="table">
             <tbody>
               <tr className="text-muted">

@@ -54,7 +54,7 @@ export function NamespaceFilter({
   return (
     <InputGroup>
       <InputGroup.Addon>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 max-md:flex-wrap">
           <Icon icon={Filter} />
           Namespace
         </div>

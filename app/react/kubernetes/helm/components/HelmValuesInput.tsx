@@ -16,7 +16,7 @@ export function HelmValuesInput({
   isValuesRefLoading,
 }: Props) {
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
       <FormControl
         label="User-defined values"
         inputId="user-values-editor"

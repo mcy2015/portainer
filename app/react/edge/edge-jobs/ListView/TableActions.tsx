@@ -15,7 +15,7 @@ export function TableActions({
   const removeMutation = useDeleteEdgeJobsMutation();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 max-md:flex-wrap">
       <DeleteButton
         confirmMessage="Do you want to remove the selected Edge Job(s)?"
         disabled={selectedItems.length === 0}
