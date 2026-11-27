@@ -2,6 +2,7 @@ import { Cell, ColumnMeta, flexRender } from '@tanstack/react-table';
 import clsx from 'clsx';
 
 import { DefaultType } from './types';
+import { getMobileRoles, getPinLeft } from './mobile-columns';
 
 interface Props<D extends DefaultType = DefaultType> {
   cells: Cell<D, unknown>[];
@@ -16,16 +17,27 @@ export function TableRow<D extends DefaultType = DefaultType>({
   onClick,
   'aria-selected': ariaSelected,
 }: Props<D>) {
+  // phones pin the checkbox / title / actions columns (datatable.css): each cell says which
+  // it is and the row carries the left offset of the title column
+  const mobileRoles = getMobileRoles(cells);
+
   return (
     <tr
       className={clsx(className, { 'cursor-pointer': !!onClick })}
       onClick={onClick}
       aria-selected={ariaSelected}
+      style={getPinLeft(cells)}
     >
-      {cells.map((cell) => {
+      {cells.map((cell, index) => {
+        const mobileRole = mobileRoles[index];
         const { className, width } = parseMeta(cell.column.columnDef.meta);
         return (
-          <td key={cell.id} className={className} style={{ width }}>
+          <td
+            key={cell.id}
+            className={className}
+            style={{ width }}
+            data-mobile-role={mobileRole === 'other' ? undefined : mobileRole}
+          >
             {flexRender(cell.column.columnDef.cell, cell.getContext())}
           </td>
         );

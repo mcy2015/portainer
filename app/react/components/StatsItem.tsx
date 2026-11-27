@@ -10,7 +10,7 @@ interface Props {
 
 export function StatsItem({ title, icon, children }: PropsWithChildren<Props>) {
   return (
-    <div className="flex min-w-0 flex-1 basis-0 items-center justify-center gap-2 p-2 md:w-[120px] md:flex-none md:basis-auto">
+    <div className="flex min-w-0 flex-1 basis-0 items-center justify-center gap-2 p-2 max-md:justify-start md:w-[120px] md:flex-none md:basis-auto">
       <Icon
         className="icon icon-lg shrink-0 text-gray-7 th-highcontrast:text-white th-dark:text-gray-5"
         icon={icon}

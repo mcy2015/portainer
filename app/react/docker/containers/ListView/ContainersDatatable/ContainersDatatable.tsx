@@ -15,6 +15,7 @@ import {
 } from '@@/datatables/QuickActionsSettings';
 import { mergeOptions } from '@@/datatables/extend-options/mergeOptions';
 import { withColumnFilters } from '@@/datatables/extend-options/withColumnFilters';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { TableSettingsProvider } from '@@/datatables/useTableSettings';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -94,6 +95,10 @@ export function ContainersDatatable({
           )}
           dataset={containersQuery.data || []}
           extendTableOptions={mergeOptions(
+            withMeta({
+              // phones: name is the pinned title column, quick actions the pinned actions column
+              mobile: { title: 'name', actions: 'actions' },
+            }),
             withColumnFilters(
               tableState.columnFilters,
               tableState.setColumnFilters

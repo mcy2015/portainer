@@ -7,6 +7,7 @@ import {
 
 import { filterHOC } from './Filter';
 import { TableHeaderCell } from './TableHeaderCell';
+import { getMobileRoles, getPinLeft } from './mobile-columns';
 import { DefaultType } from './types';
 
 interface Props<D extends DefaultType = DefaultType> {
@@ -20,9 +21,12 @@ export function TableHeaderRow<D extends DefaultType = DefaultType>({
   onSortChange,
   tableMeta,
 }: Props<D>) {
+  // phones pin the same columns as the body rows (datatable.css)
+  const mobileRoles = getMobileRoles(headers);
+
   return (
-    <tr>
-      {headers.map((header) => {
+    <tr style={getPinLeft(headers)}>
+      {headers.map((header, index) => {
         const sortDirection = header.column.getIsSorted();
         const { className, filter, width } = parseMeta(
           header.column.columnDef.meta
@@ -31,6 +35,9 @@ export function TableHeaderRow<D extends DefaultType = DefaultType>({
         return (
           <TableHeaderCell
             className={className}
+            data-mobile-role={
+              mobileRoles[index] === 'other' ? undefined : mobileRoles[index]
+            }
             style={{
               width,
             }}

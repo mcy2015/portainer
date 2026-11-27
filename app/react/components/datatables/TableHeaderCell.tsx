@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { TableHeaderSortIcons } from './TableHeaderSortIcons';
+import { MobileColumnRole } from './mobile-columns';
 
 interface Props {
   canSort: boolean;
@@ -12,6 +13,7 @@ interface Props {
   renderFilter?: () => ReactNode;
   className?: string;
   style?: CSSProperties;
+  'data-mobile-role'?: MobileColumnRole;
 }
 
 export function TableHeaderCell({
@@ -24,9 +26,10 @@ export function TableHeaderCell({
   renderFilter,
   className,
   style,
+  'data-mobile-role': mobileRole,
 }: Props) {
   return (
-    <th style={style} className={className}>
+    <th style={style} className={className} data-mobile-role={mobileRole}>
       <div className="flex h-full flex-row flex-nowrap items-center gap-1">
         <SortWrapper
           canSort={canSort}

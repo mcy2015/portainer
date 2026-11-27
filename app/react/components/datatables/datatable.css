@@ -343,6 +343,105 @@
   }
 }
 
+/* phones: the table keeps scrolling horizontally, but the checkbox / expand columns and the title
+   column stay pinned on the left and the actions column on the right (roles and the title offset
+   --pin-left come from mobile-columns.ts). Nested tables (.inner-datatable) are left alone. */
+@media only screen and (max-width: 767px) {
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody tr {
+    --pin-left: 0px;
+    background-color: var(--bg-card-color);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody tr:hover {
+    background-color: var(--bg-hover-table-color);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) thead tr {
+    --pin-left: 0px;
+  }
+
+  /* pinned cells need their own opaque background: the scrolling cells pass underneath */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) th[data-mobile-role] {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--bg-widget-table-color);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role] {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--bg-card-color);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody tr:hover td[data-mobile-role] {
+    background-color: var(--bg-hover-table-color);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) [data-mobile-role='select'] {
+    left: 0;
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) [data-mobile-role='title'] {
+    left: var(--pin-left);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) [data-mobile-role='actions'] {
+    right: 0;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.06);
+  }
+
+  /* the pinned actions column is one menu button wide: drop the header label */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) th[data-mobile-role='actions'] > * {
+    display: none;
+  }
+
+  /* long names must not widen the pinned area: 150px, ellipsis */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='title'] {
+    max-width: 150px;
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='title'] > a {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+
+  /* quick actions: finger-sized targets without the icon margins */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='actions'] a,
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='actions'] button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 6px;
+    border-radius: 6px;
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='actions'] .space-right {
+    margin-right: 0;
+  }
+
+  /* row checkboxes: same 16px box, 40px hit area (the header's select-all keeps its size) */
+  .datatable tbody .md-checkbox label {
+    display: block;
+    /* border-box: 40px hit area around the 16px box */
+    min-width: 40px;
+    min-height: 40px;
+    padding: 12px;
+    margin: -12px;
+  }
+
+  .datatable tbody .md-checkbox input[type='checkbox'] {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+}
 /* Multiple Tables in a row */
 .table-row-container {
   display: flex;
