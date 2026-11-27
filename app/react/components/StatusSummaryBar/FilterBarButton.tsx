@@ -41,7 +41,7 @@ export function FilterBarButton({
     <label
       className={clsx(
         'relative mb-0 flex items-center gap-2',
-        'px-8 py-3',
+        'px-8 py-3 max-md:px-5',
         'cursor-pointer border-0',
         'text-sm font-medium',
         'text-[var(--text-muted-color)]',
@@ -79,14 +79,15 @@ export function FilterBarButton({
           </span>
         </span>
       )}
+      {/* phones: stacked like the colored segments, so every cell shares one typography */}
       {!colors && (
-        <span className="flex items-baseline gap-2">
+        <span className="flex items-baseline gap-2 max-md:flex-col max-md:items-start max-md:gap-0">
           {isLoading ? (
             <span className="h-8 w-8 animate-pulse rounded bg-gray-3 th-dark:bg-gray-8" />
           ) : (
             <span className="text-2xl font-bold">{count}</span>
           )}
-          <span className="text-base uppercase tracking-wide text-[var(--text-muted-color)]">
+          <span className="text-base uppercase tracking-wide text-[var(--text-muted-color)] max-md:text-xs">
             {label}
           </span>
         </span>

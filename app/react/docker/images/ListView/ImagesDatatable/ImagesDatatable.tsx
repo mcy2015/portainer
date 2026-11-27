@@ -68,7 +68,7 @@ export function ImagesDatatable({
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}
       renderTableActions={(selectedItems) => (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-md:flex-wrap">
           <RemoveButtonMenu selectedItems={selectedItems} />
 
           <PruneButton images={imagesQuery.data || []} />
@@ -78,6 +78,7 @@ export function ImagesDatatable({
           <Authorized authorizations="DockerImageBuild">
             <AddButton
               to="docker.images.build"
+              className="max-md:ml-auto"
               data-cy="image-buildImageButton"
             >
               Build a new image

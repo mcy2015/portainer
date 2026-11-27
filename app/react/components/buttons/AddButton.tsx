@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import clsx from 'clsx';
 import { ComponentProps, PropsWithChildren } from 'react';
 
 import { AutomationTestingProps } from '@/types';
@@ -13,6 +14,7 @@ export function AddButton({
   children,
   color = 'primary',
   disabled,
+  className,
   'data-cy': dataCy,
 }: PropsWithChildren<
   {
@@ -20,6 +22,7 @@ export function AddButton({
     params?: object;
     color?: ComponentProps<typeof Button>['color'];
     disabled?: boolean;
+    className?: string;
   } & AutomationTestingProps
 >) {
   return (
@@ -27,7 +30,7 @@ export function AddButton({
       as={Link}
       props={{ to, params }}
       icon={Plus}
-      className="!m-0"
+      className={clsx('!m-0', className)}
       data-cy={dataCy}
       color={color}
       disabled={disabled}

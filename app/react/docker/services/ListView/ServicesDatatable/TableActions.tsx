@@ -29,7 +29,7 @@ export function TableActions({
   const router = useRouter();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 max-md:flex-wrap">
       <ButtonGroup>
         {isUpdateActionVisible && (
           <Authorized authorizations="DockerServiceUpdate">
@@ -56,7 +56,12 @@ export function TableActions({
 
       {isAddActionVisible && (
         <Authorized authorizations="DockerServiceCreate">
-          <AddButton data-cy="docker-add-service-button">Add service</AddButton>
+          <AddButton
+            className="max-md:ml-auto"
+            data-cy="docker-add-service-button"
+          >
+            Add service
+          </AddButton>
         </Authorized>
       )}
     </div>

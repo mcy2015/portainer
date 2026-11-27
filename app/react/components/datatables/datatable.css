@@ -314,16 +314,32 @@
   background: none;
 }
 
-/* phones: the toolbar wraps - title, then the search box on its own row, then the actions */
+/* phones: the toolbar wraps - title with the settings icons at its right, then the search box
+   on its own row, then the actions */
 @media only screen and (max-width: 767px) {
+  /* title and settings icons form the first row: both are ordered ahead of the search box and
+     the actions, which come between them in the DOM */
   .datatable .toolBar .toolBarTitle {
-    flex: 0 0 auto;
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
+    order: -2;
+  }
+
+  .datatable .toolBar .settings {
+    flex-shrink: 0;
+    margin-top: 0;
+    order: -1;
   }
 
   .toolBar .searchBar {
     flex-basis: 100%;
     max-width: none;
+  }
+
+  /* groups size to their buttons, so several groups (and the trailing add button) can share a
+     row instead of each taking one; mobile-layout.css makes every .btn-group full width */
+  .datatable .toolBar .btn-group {
+    width: auto;
   }
 }
 

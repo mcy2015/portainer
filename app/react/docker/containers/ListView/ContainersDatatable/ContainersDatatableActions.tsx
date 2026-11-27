@@ -77,7 +77,7 @@ export function ContainersDatatableActions({
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-2 max-md:flex-wrap">
       <ButtonGroup>
         <Authorized authorizations="DockerContainerStart">
           <Button
@@ -164,7 +164,7 @@ export function ContainersDatatableActions({
         </Authorized>
       </ButtonGroup>
       {isAddActionVisible && (
-        <div className="space-left">
+        <div className="space-left max-md:ml-auto">
           <Authorized authorizations="DockerContainerCreate">
             <AddButton data-cy="add-docker-container-button">
               Add container
