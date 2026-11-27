@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import {
   Environment,
   EnvironmentType,
@@ -10,8 +12,10 @@ import {
 
 export function EnvironmentTypeTag({
   environment,
+  className,
 }: {
   environment: Environment;
+  className?: string;
 }) {
   const typeLabel = getTypeLabel(environment);
 
@@ -20,7 +24,7 @@ export function EnvironmentTypeTag({
   }
 
   return (
-    <span className="vertical-center gap-1">
+    <span className={clsx('vertical-center gap-1', className)}>
       <span className="small text-muted vertical-center font-medium">
         {typeLabel}
       </span>

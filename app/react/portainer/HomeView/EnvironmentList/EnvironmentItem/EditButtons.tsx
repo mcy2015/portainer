@@ -23,13 +23,14 @@ export function EditButtons({ environment }: { environment: Environment }) {
 
   const buttonsClasses = clsx(
     '!ml-0 h-full w-full !rounded-none',
+    'max-md:h-9 max-md:w-9 max-md:!rounded-lg',
     'hover:bg-gray-3',
     'th-dark:hover:bg-gray-9',
     'th-highcontrast:hover:bg-white th-highcontrast:hover:text-black'
   );
 
   return (
-    <ButtonsGrid className="ml-3 w-11">
+    <ButtonsGrid className="ml-3 w-11 max-md:ml-0 max-md:flex max-md:w-auto max-md:gap-1 max-md:rounded-lg max-md:border-0">
       <LinkButton
         disabled={!isPureAdmin}
         to="portainer.endpoints.endpoint"
@@ -105,7 +106,7 @@ function ButtonsGrid({
         <div
           key={index}
           className={clsx({
-            'border-0 border-b border-solid border-b-gray-4 th-highcontrast:border-b-white th-dark:border-b-gray-8':
+            'border-0 border-b border-solid border-b-gray-4 th-highcontrast:border-b-white th-dark:border-b-gray-8 max-md:border-b-0':
               index < elementChildren.length - 1,
           })}
         >

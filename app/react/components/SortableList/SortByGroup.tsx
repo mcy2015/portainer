@@ -40,9 +40,10 @@ export function SortByGroup<TSortKey extends string>({
       >
         SORT BY:
       </span>
+      {/* phones: a 2 x 2 grid of equal cells instead of a ragged wrap */}
       <div
         className={clsx(
-          'flex max-md:flex-wrap',
+          'flex max-md:grid max-md:w-full max-md:grid-cols-2',
           'bg-gray-4 th-highcontrast:bg-black th-dark:bg-gray-iron-11',
           'gap-1 rounded-md p-1 th-highcontrast:border th-highcontrast:border-solid th-highcontrast:border-white'
         )}
@@ -69,7 +70,7 @@ export function SortByGroup<TSortKey extends string>({
 }
 
 const baseBtn = clsx(
-  'px-4 py-1.5 align-middle text-xs font-medium transition-colors'
+  'px-4 py-1.5 align-middle text-xs font-medium transition-colors max-md:py-2'
 );
 const activeBtn = clsx(
   'z-10 rounded-md border-none font-medium',

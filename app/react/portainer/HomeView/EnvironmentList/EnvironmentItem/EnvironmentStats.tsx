@@ -17,7 +17,8 @@ export function EnvironmentStats({ environment }: Props) {
   const component = getComponent(platform, environment);
 
   return (
-    <div className="flex w-full flex-1 items-center self-center md:ml-auto md:w-auto md:flex-none">
+    /* phones: a 2 x 2 grid on its own row - four items in a row leave no room for the labels */
+    <div className="flex w-full flex-1 items-center self-center max-md:grid max-md:basis-full max-md:grid-cols-2 max-md:gap-x-2 max-md:gap-y-1 md:ml-auto md:w-auto md:flex-none">
       {component}
     </div>
   );

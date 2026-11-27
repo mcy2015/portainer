@@ -61,16 +61,18 @@ export function EnvironmentCard({
         data-cy={`environment-card-${environment.Name}`}
       >
         <div className="flex min-w-0 flex-1 gap-3">
-          <div className="flex items-center justify-center self-center rounded-lg bg-blue-9/10 p-2 pt-2">
+          <div className="flex items-center justify-center self-center rounded-lg bg-blue-9/10 p-2 pt-2 max-md:self-start">
             <EnvironmentIcon
               type={environment.Type}
               containerEngine={environment.ContainerEngine}
             />
           </div>
 
-          <div className="flex min-w-0 flex-1 grow flex-col gap-1">
-            {/* First row - title */}
-            <div className="flex items-center gap-2">
+          {/* phones: the two rows below dissolve (contents) and their items re-flow as single
+              lines, ordered by the order-* classes: engine · type · agent, time, url, group */}
+          <div className="flex min-w-0 flex-1 grow flex-col gap-1 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:gap-x-2 max-md:gap-y-1">
+            {/* First row - title (phones: keeps clear of the buttons at the top right) */}
+            <div className="flex items-center gap-2 max-md:basis-full max-md:pr-20">
               <span className="break-words text-sm font-bold">
                 {environment.Name}
               </span>
@@ -78,30 +80,55 @@ export function EnvironmentCard({
               {showSnapshotButton && <SnapshotBadge />}
             </div>
             {/* Middle row - status info */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 max-md:contents">
               {isEdge ? (
-                <EdgeIndicator environment={environment} showLastCheckInDate />
+                <div className="max-md:order-4 max-md:basis-full md:contents">
+                  <EdgeIndicator
+                    environment={environment}
+                    showLastCheckInDate
+                  />
+                </div>
               ) : (
                 <>
                   {snapshotTime && (
                     <span
-                      className="small text-muted vertical-center gap-1"
+                      className="small text-muted vertical-center gap-1 max-md:order-4 max-md:basis-full"
                       title="Last snapshot time"
                     >
                       <Clock className="icon icon-sm" aria-hidden="true" />
-                      {snapshotTime} •
+                      {snapshotTime}
+                      {/* md:contents keeps the dot in the time's own text run on desktops */}
+                      <span className="max-md:hidden md:contents">{' •'}</span>
                     </span>
                   )}
                 </>
               )}
-              <EngineVersion environment={environment} />
-              <span className="small text-muted vertical-center">•</span>
-              <EnvironmentURL environment={environment} />
+              <EngineVersion
+                environment={environment}
+                className="max-md:order-1"
+              />
+              {/* !important: .vertical-center (inline-flex) is emitted after the max-md variants */}
+              <span className="small text-muted vertical-center max-md:!hidden">
+                •
+              </span>
+              <EnvironmentURL
+                environment={environment}
+                className="max-md:order-5 max-md:basis-full max-md:break-all"
+              />
             </div>
-            <div className="flex items-center gap-2">
-              <EnvironmentGroupName groupName={groupName} />
-              <EnvironmentTypeTag environment={environment} />
-              <AgentDetails environment={environment} />
+            <div className="flex items-center gap-2 max-md:contents">
+              <EnvironmentGroupName
+                groupName={groupName}
+                className="max-md:order-6 max-md:basis-full"
+              />
+              <EnvironmentTypeTag
+                environment={environment}
+                className="max-md:order-2"
+              />
+              <AgentDetails
+                environment={environment}
+                className="max-md:order-3"
+              />
             </div>
           </div>
         </div>
@@ -111,8 +138,8 @@ export function EnvironmentCard({
       Buttons are extracted out of the main button because it causes errors with react and accessibility issues
       see https://stackoverflow.com/questions/66409964/warning-validatedomnesting-a-cannot-appear-as-a-descendant-of-a
       */}
-      {/* buttons overlap the card on desktop; on phones there is no room, they move below the content */}
-      <div className="absolute inset-y-0 right-0 flex w-56 justify-end max-md:static max-md:w-full max-md:pb-2 max-md:pr-2">
+      {/* buttons overlap the card on desktop; on phones they sit at its top right, beside the title */}
+      <div className="absolute inset-y-0 right-0 flex w-56 justify-end max-md:inset-y-auto max-md:top-3 max-md:w-auto">
         <EditButtons environment={environment} />
       </div>
     </div>
