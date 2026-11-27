@@ -19,13 +19,16 @@ export function NetworkOptionsTable({ options }: Props) {
   return (
     <TableContainer>
       <TableTitle label="Network options" icon={Network} />
-      <DetailsTable dataCy="networkDetails-networkOptionsTable">
-        {networkEntries.map(([key, value]) => (
-          <DetailsTable.Row key={key} label={key}>
-            {value}
-          </DetailsTable.Row>
-        ))}
-      </DetailsTable>
+      {/* long option names: scroll the table on phones instead of widening the page */}
+      <div className="max-md:overflow-x-auto">
+        <DetailsTable dataCy="networkDetails-networkOptionsTable">
+          {networkEntries.map(([key, value]) => (
+            <DetailsTable.Row key={key} label={key}>
+              {value}
+            </DetailsTable.Row>
+          ))}
+        </DetailsTable>
+      </div>
     </TableContainer>
   );
 }

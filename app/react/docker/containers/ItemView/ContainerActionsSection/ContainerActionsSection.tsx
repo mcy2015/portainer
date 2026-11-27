@@ -43,7 +43,7 @@ export function ContainerActionsSection({
     <Widget>
       <Widget.Title icon="settings" title="Actions" />
       <WidgetBody>
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-md:flex-wrap">
           <PrimaryActions
             environmentId={environmentId}
             containerId={container.Id}
