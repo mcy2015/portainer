@@ -9,6 +9,7 @@ import {
   refreshableSettings,
   RefreshableTableSettings,
 } from '@@/datatables/types';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { columns } from './columns';
 import { IntegratedApp } from './types';
@@ -44,6 +45,10 @@ export function IntegratedAppsDatatable({
       dataset={dataset}
       settingsManager={tableState}
       columns={columns}
+      extendTableOptions={withMeta({
+        // phones: application name and stack only
+        mobile: { title: 'Name', hidden: ['Image'] },
+      })}
       disableSelect
       title={tableTitle}
       titleIcon={LaptopCode}

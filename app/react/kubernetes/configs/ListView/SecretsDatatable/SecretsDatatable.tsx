@@ -14,6 +14,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 import { isSystemNamespace } from '@/react/kubernetes/namespaces/queries/useIsSystemNamespace';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { AddButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
@@ -62,6 +63,10 @@ export function SecretsDatatable() {
       dataset={secretRowData || []}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and namespace only
+        mobile: { title: 'name', hidden: ['created'] },
+      })}
       isLoading={secretsQuery.isLoading || namespacesQuery.isLoading}
       emptyContentLabel="No secrets found"
       title="Secrets"

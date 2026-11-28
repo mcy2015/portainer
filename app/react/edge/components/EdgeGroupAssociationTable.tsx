@@ -16,6 +16,7 @@ import {
 
 import { Datatable, TableRow } from '@@/datatables';
 import { useTableStateWithoutStorage } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 export function EdgeGroupAssociationTable({
   title,
@@ -87,6 +88,10 @@ export function EdgeGroupAssociationTable({
       title={title}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: environment name and group only
+        mobile: { title: 'Name', hidden: ['tags'] },
+      })}
       dataset={memoizedEnvironments.concat(filteredAddEnvironments)}
       isServerSidePagination
       page={page}

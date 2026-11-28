@@ -8,6 +8,7 @@ import { AddButton } from '@@/buttons';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { columns } from './columns';
 
@@ -27,6 +28,10 @@ export function ContainersDatatable({ dataset, onRemoveClick }: Props) {
       dataset={dataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name, location and ownership only
+        mobile: { title: 'name', hidden: ['ports'] },
+      })}
       title="Containers"
       titleIcon={Box}
       getRowId={(container) => container.id}

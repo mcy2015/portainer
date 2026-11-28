@@ -7,6 +7,7 @@ import {
 import { ExpandableDatatable } from '@@/datatables/ExpandableDatatable';
 import { TableSettingsMenu } from '@@/datatables';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { TextTip } from '@@/Tip/TextTip';
 
 import { NodePlacementRowData } from '../types';
@@ -40,6 +41,10 @@ export function PlacementsDatatable({
       titleIcon={Minimize2}
       dataset={dataset}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: the node name is the pinned title, the accepted / rejected icon wraps next to it
+        mobile: { title: 'node' },
+      })}
       getRowId={(row) => row.name}
       columns={columns}
       disableSelect

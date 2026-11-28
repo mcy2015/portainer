@@ -11,6 +11,7 @@ import { useNamespacesQuery } from '@/react/kubernetes/namespaces/queries/useNam
 
 import { refreshableSettings } from '@@/datatables/types';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { useTableStateWithStorage } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 import { Modal } from '@@/modals';
@@ -65,6 +66,21 @@ export function PersistentVolumeClaimsDatatable() {
         dataset={claims}
         columns={columns}
         settingsManager={tableState}
+        extendTableOptions={withMeta({
+          // phones: name, status and capacity, with the resize action pinned on the right
+          mobile: {
+            title: 'name',
+            actions: 'actions',
+            hidden: [
+              'namespace',
+              'owningApplications',
+              'accessModes',
+              'storageClass',
+              'volumeName',
+              'created',
+            ],
+          },
+        })}
         title="Volume claims"
         titleIcon={Database}
         disableSelect={!hasWriteAuth}

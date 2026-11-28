@@ -11,6 +11,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 
 import { confirmDelete } from '@@/modals/confirm';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { LoadingButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -67,6 +68,10 @@ export function ClusterRolesDatatable() {
       columns={columns}
       isLoading={isLoading}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name only (the only other column is the creation date)
+        mobile: { title: 'name', hidden: ['created'] },
+      })}
       emptyContentLabel="No supported cluster roles found"
       title="Cluster Roles"
       titleIcon={UserCheck}

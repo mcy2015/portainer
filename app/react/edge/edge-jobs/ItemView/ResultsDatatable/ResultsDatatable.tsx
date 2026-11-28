@@ -49,6 +49,8 @@ export function ResultsDatatable({ jobId }: { jobId: EdgeJob['Id'] }) {
         withMeta({
           table: 'edge-job-results',
           jobId,
+          // phones: environment name and the logs actions only
+          mobile: { title: 'EndpointName', actions: 'Actions' },
         })
       )}
       data-cy="edge-job-results-datatable"

@@ -11,6 +11,7 @@ import { useIngresses } from '@/react/kubernetes/ingresses/queries';
 
 import { ExpandableDatatable } from '@@/datatables/ExpandableDatatable';
 import { TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 
 import { useApplications } from '../../queries/useApplications';
@@ -65,6 +66,10 @@ export function ApplicationsStacksDatatable({
       isLoading={applicationsQuery.isLoading || namespaceListQuery.isLoading}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: stack name, namespace and application count; the logs link stays pinned on the right
+        mobile: { title: 'name', actions: 'actions' },
+      })}
       disableSelect={!hasWriteAuth}
       renderSubRow={(row) => (
         <SubRows stack={row.original} span={row.getVisibleCells().length} />

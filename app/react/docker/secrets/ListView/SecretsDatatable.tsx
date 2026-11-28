@@ -7,6 +7,7 @@ import { Authorized, useAuthorizations } from '@/react/hooks/useUser';
 
 import { buildNameColumn } from '@@/datatables/buildNameColumn';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import {
   BasicTableSettings,
   RefreshableTableSettings,
@@ -68,6 +69,10 @@ export function SecretsDatatable({
       isLoading={!dataset}
       disableSelect={!hasWriteAccessQuery.authorized}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and ownership only
+        mobile: { title: 'name', hidden: ['Creation Date'] },
+      })}
       data-cy="docker-secrets-datatable"
       renderTableActions={(selectedItems) =>
         hasWriteAccessQuery.authorized && (

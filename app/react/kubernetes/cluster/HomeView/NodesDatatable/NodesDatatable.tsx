@@ -11,6 +11,7 @@ import { Datatable } from '@@/datatables';
 import { useTableState } from '@@/datatables/useTableState';
 import { hiddenColumnsSettings } from '@@/datatables/types';
 import { getColumnVisibilityState } from '@@/datatables/ColumnVisibilityMenu';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useKubernetesEndpointsQuery } from '../../kubernetesEndpoint.service';
 import { useNodesQuery } from '../../queries/useNodesQuery';
@@ -68,6 +69,25 @@ export function NodesDatatable() {
         hasInstanceTypes: nodeRowData.some((node) => getInstanceType(node)),
       })}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: node name, role and status; the stats link stays pinned on the right
+        mobile: {
+          title: 'name',
+          actions: 'Actions',
+          hidden: [
+            'nodeGroup',
+            'instanceType',
+            'conditions',
+            'CPU',
+            'Memory',
+            'Version',
+            'IP Address',
+            'labels',
+            'taints',
+            'cachedImages',
+          ],
+        },
+      })}
       isLoading={
         nodesQuery.isLoading ||
         kubernetesEndpointsQuery.isLoading ||

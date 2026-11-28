@@ -12,6 +12,7 @@ import { SystemResourceDescription } from '@/react/kubernetes/datatables/SystemR
 import { Datatable, TableSettingsMenu } from '@@/datatables';
 import { AddButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 
 import { DeleteIngressesRequest, Ingress } from '../types';
@@ -79,6 +80,13 @@ export function IngressDatatable() {
   return (
     <Datatable
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: ingress name, namespace and type
+        mobile: {
+          title: 'name',
+          hidden: ['className', 'ingressRules', 'created'],
+        },
+      })}
       dataset={ingressesWithIsSystem}
       columns={columns}
       isLoading={ingressesQuery.isLoading || namespacesQuery.isLoading}

@@ -3,6 +3,7 @@ import { Box } from 'lucide-react';
 import { Datatable as GenericDatatable } from '@@/datatables';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { WaitingRoomEnvironment } from '../types';
 
@@ -32,6 +33,10 @@ export function Datatable() {
   return (
     <GenericDatatable<WaitingRoomEnvironment>
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name, group and last check-in only
+        mobile: { title: 'Name', hidden: ['EdgeID', 'edge-groups', 'tags'] },
+      })}
       columns={columns}
       dataset={environments}
       title="Edge Devices Waiting Room"

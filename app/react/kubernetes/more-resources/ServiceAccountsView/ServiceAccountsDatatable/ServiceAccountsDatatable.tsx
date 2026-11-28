@@ -14,6 +14,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 import { useKubeStore } from '@/react/kubernetes/datatables/default-kube-datatable-store';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 import {
   type FilteredColumnsTableSettings,
@@ -55,6 +56,10 @@ export function ServiceAccountsDatatable() {
       dataset={filteredServiceAccounts || []}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and namespace only
+        mobile: { title: 'name', hidden: ['created'] },
+      })}
       isLoading={serviceAccountsQuery.isLoading}
       emptyContentLabel="No service accounts found"
       title="Service Accounts"

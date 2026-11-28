@@ -18,6 +18,7 @@ import { TableSettingsMenu } from '@@/datatables';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 import { AddButton } from '@@/buttons';
 import { ExpandableDatatable } from '@@/datatables/ExpandableDatatable';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { NamespaceFilter } from '../ApplicationsStacksDatatable/NamespaceFilter';
 import {
@@ -85,6 +86,19 @@ export function ApplicationsDatatable({
       data-cy="k8sApp-appTable"
       dataset={filteredApplications ?? []}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: application name, namespace and status
+        mobile: {
+          title: 'Name',
+          hidden: [
+            'StackName',
+            'Image',
+            'ApplicationType',
+            'Services',
+            'CreationDate',
+          ],
+        },
+      })}
       columns={columns}
       title="Applications"
       titleIcon={BoxIcon}

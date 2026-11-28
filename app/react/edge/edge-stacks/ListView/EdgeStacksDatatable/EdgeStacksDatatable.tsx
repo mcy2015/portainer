@@ -3,6 +3,7 @@ import { Layers } from 'lucide-react';
 import { Datatable } from '@@/datatables';
 import { useTableState } from '@@/datatables/useTableState';
 import { getColumnVisibilityState } from '@@/datatables/ColumnVisibilityMenu';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useEdgeStacks } from '../../queries/useEdgeStacks';
 
@@ -31,6 +32,19 @@ export function EdgeStacksDatatable() {
       dataset={edgeStacksQuery.data || []}
       initialTableState={getColumnVisibilityState(tableState.hiddenColumns)}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name, deployments received and the aggregated status only
+        mobile: {
+          title: 'name',
+          hidden: [
+            'Acknowledged',
+            'Images pre-pulled',
+            'Deployments failed',
+            'Creation Date',
+            'Target Version',
+          ],
+        },
+      })}
       isLoading={edgeStacksQuery.isLoading}
       renderTableSettings={(tableInstance) => (
         <TableSettingsMenus

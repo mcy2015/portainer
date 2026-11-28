@@ -22,6 +22,7 @@ import {
 } from '@@/datatables/types';
 import { mergeOptions } from '@@/datatables/extend-options/mergeOptions';
 import { withColumnFilters } from '@@/datatables/extend-options/withColumnFilters';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useJobs } from './queries/useJobs';
 import { columns } from './columns';
@@ -90,6 +91,14 @@ export function JobsDatatable() {
       }
       data-cy="k8s-jobs-datatable"
       extendTableOptions={mergeOptions(
+        withMeta({
+          // phones: name, namespace and status, with the logs action pinned on the right
+          mobile: {
+            title: 'name',
+            actions: 'actions',
+            hidden: ['command', 'started', 'finished', 'duration'],
+          },
+        }),
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}
     />

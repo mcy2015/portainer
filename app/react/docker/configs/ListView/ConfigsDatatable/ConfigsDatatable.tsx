@@ -7,6 +7,7 @@ import { Datatable, TableSettingsMenu } from '@@/datatables';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
 import { AddButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useConfigsList } from '../../queries/useConfigs';
 import { ConfigViewModel } from '../../model';
@@ -43,6 +44,10 @@ export function ConfigsDatatable() {
       dataset={dataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and ownership only
+        mobile: { title: 'name', hidden: ['CreatedAt'] },
+      })}
       title="Configs"
       titleIcon={Clipboard}
       renderTableSettings={() => (

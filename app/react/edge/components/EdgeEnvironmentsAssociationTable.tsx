@@ -12,6 +12,7 @@ import { AutomationTestingProps } from '@/types';
 
 import { useTableStateWithoutStorage } from '@@/datatables/useTableState';
 import { Datatable, TableRow } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { columns, DecoratedEnvironment } from './associationTableColumnHelper';
 
@@ -62,6 +63,10 @@ export function EdgeEnvironmentsAssociationTable({
       title={title}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: environment name and group only
+        mobile: { title: 'Name', hidden: ['tags'] },
+      })}
       dataset={memoizedEnvironments}
       isServerSidePagination
       page={page}

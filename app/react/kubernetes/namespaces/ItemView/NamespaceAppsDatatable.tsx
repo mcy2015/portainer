@@ -10,6 +10,7 @@ import {
   refreshableSettings,
   RefreshableTableSettings,
 } from '@@/datatables/types';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useApplications } from '../../applications/queries/useApplications';
 
@@ -40,6 +41,10 @@ export function NamespaceAppsDatatable({ namespace }: { namespace: string }) {
       dataset={applications}
       settingsManager={tableState}
       columns={columns}
+      extendTableOptions={withMeta({
+        // phones: application name and stack only
+        mobile: { title: 'Name', hidden: ['Image', 'CPU', 'Memory'] },
+      })}
       disableSelect
       title="Applications running in this namespace"
       titleIcon={Code}

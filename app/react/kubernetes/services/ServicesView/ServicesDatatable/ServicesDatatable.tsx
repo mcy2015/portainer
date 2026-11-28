@@ -20,6 +20,7 @@ import { createStore } from '@/react/kubernetes/datatables/default-kube-datatabl
 
 import { Datatable, Table, TableSettingsMenu } from '@@/datatables';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 
 import { useMutationDeleteServices, useClusterServices } from '../../service';
@@ -72,6 +73,21 @@ export function ServicesDatatable() {
       dataset={servicesWithIsSystem || []}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: service name, namespace and type
+        mobile: {
+          title: 'name',
+          hidden: [
+            'application',
+            'ports',
+            'targetPorts',
+            'clusterIP',
+            'externalHost',
+            'externalIP',
+            'created',
+          ],
+        },
+      })}
       isLoading={
         servicesQuery.isInitialLoading || namespacesQuery.isInitialLoading
       }

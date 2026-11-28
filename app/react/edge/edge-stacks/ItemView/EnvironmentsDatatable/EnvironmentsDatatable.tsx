@@ -19,6 +19,7 @@ import { Datatable } from '@@/datatables';
 import { PortainerSelect } from '@@/form-components/PortainerSelect';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useEdgeStack } from '../../queries/useEdgeStack';
 
@@ -111,6 +112,20 @@ export function EnvironmentsDatatable() {
       isLoading={environmentsQuery.isLoading}
       dataset={environments}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: environment name, deployment status and (BE) the actions only
+        mobile: {
+          title: 'name',
+          actions: 'actions',
+          hidden: [
+            'statusDate',
+            'targetVersion',
+            'deployedVersion',
+            'error',
+            'actionStatus',
+          ],
+        },
+      })}
       title="Environments Status"
       titleIcon={HardDrive}
       isServerSidePagination

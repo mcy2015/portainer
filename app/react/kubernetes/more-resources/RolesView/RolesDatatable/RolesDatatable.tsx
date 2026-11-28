@@ -15,6 +15,7 @@ import { useKubeStore } from '@/react/kubernetes/datatables/default-kube-datatab
 
 import { confirmDelete } from '@@/modals/confirm';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { LoadingButton } from '@@/buttons';
 import {
   type FilteredColumnsTableSettings,
@@ -63,6 +64,10 @@ export function RolesDatatable() {
       dataset={filteredRoles || []}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and namespace only
+        mobile: { title: 'name', hidden: ['created'] },
+      })}
       isLoading={rolesQuery.isLoading || roleBindingsQuery.isLoading}
       emptyContentLabel="No roles found"
       title="Roles"

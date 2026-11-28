@@ -8,6 +8,7 @@ import { TableSettings } from '@/react/kubernetes/datatables/DefaultDatatableSet
 import { Datatable, TableSettingsMenu } from '@@/datatables';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
 import { TableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { columns } from './columns';
 
@@ -35,6 +36,10 @@ export function EventsDatatable({
       dataset={dataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: the resource name is the pinned title, type and message wrap next to it
+        mobile: { title: 'Name', hidden: ['Date', 'Kind'] },
+      })}
       isLoading={isLoading}
       title={title}
       titleIcon={titleIcon}

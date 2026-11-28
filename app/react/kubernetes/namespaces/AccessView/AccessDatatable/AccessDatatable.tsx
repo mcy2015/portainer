@@ -13,6 +13,7 @@ import { notifyError, notifySuccess } from '@/portainer/services/notifications';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 
 import { parseNamespaceAccesses } from '../parseNamespaceAccesses';
@@ -66,6 +67,10 @@ export function AccessDatatable() {
       isLoading={accessConfigMapQuery.isLoading}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: the user / team name is the pinned title, the type wraps next to it
+        mobile: { title: 'name' },
+      })}
       // the user id and team id can be the same, so add the type to the id
       getRowId={(row) => `${row.type}-${row.id}`}
       renderTableActions={(selectedItems) => (

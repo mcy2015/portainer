@@ -3,6 +3,7 @@ import { Clock } from 'lucide-react';
 import { Datatable } from '@@/datatables';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useEdgeJobs } from '../queries/useEdgeJobs';
 
@@ -23,6 +24,10 @@ export function EdgeJobsDatatable() {
       isLoading={jobsQuery.isLoading}
       dataset={jobsQuery.data || []}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and cron expression only
+        mobile: { title: 'name', hidden: ['Created'] },
+      })}
       title="Edge Jobs"
       titleIcon={Clock}
       renderTableActions={(selectedItems) => (

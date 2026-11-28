@@ -13,6 +13,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 
 import { confirmDelete } from '@@/modals/confirm';
 import { Datatable, Table, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { LoadingButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -50,6 +51,13 @@ export function ClusterRoleBindingsDatatable() {
       dataset={filteredClusterRoleBindings || []}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: binding name, the role it binds and to which subject
+        mobile: {
+          title: 'name',
+          hidden: ['roleKind', 'subjectKind', 'subjectNamespace', 'created'],
+        },
+      })}
       isLoading={clusterRoleBindingsQuery.isLoading}
       emptyContentLabel="No supported cluster role bindings found"
       title="Cluster Role Bindings"

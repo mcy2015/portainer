@@ -19,6 +19,7 @@ import { defaultGlobalFilterFn } from '@@/datatables/Datatable';
 import { getColumnVisibilityState } from '@@/datatables/ColumnVisibilityMenu';
 import { mergeOptions } from '@@/datatables/extend-options/mergeOptions';
 import { withGlobalFilter } from '@@/datatables/extend-options/withGlobalFilter';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { DecoratedTask } from '../../ItemView/TasksDatatable/types';
 
@@ -101,6 +102,13 @@ export function ServicesDatatable({
         <TableSettings settings={tableState} table={table} />
       )}
       extendTableOptions={mergeOptions(
+        withMeta({
+          // phones: name and the scheduling mode (with the replicas) only
+          mobile: {
+            title: 'name',
+            hidden: ['Stack', 'image', 'ports', 'UpdatedAt', 'ownership'],
+          },
+        }),
         (options) => ({
           ...options,
           onExpandedChange: (updater) => {

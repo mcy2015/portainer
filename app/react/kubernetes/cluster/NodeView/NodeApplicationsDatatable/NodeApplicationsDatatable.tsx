@@ -12,6 +12,7 @@ import {
   refreshableSettings,
   RefreshableTableSettings,
 } from '@@/datatables/types';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useColumns } from './columns';
 
@@ -43,6 +44,20 @@ export function NodeApplicationsDatatable() {
       dataset={applications}
       settingsManager={tableState}
       columns={columns}
+      extendTableOptions={withMeta({
+        // phones: application name and namespace only
+        mobile: {
+          title: 'Name',
+          hidden: [
+            'StackName',
+            'Image',
+            'CPU reservation',
+            'CPU Limit',
+            'Memory reservation',
+            'Memory Limit',
+          ],
+        },
+      })}
       disableSelect
       title="Applications running on this node"
       titleIcon={LaptopCode}

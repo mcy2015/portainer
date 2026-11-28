@@ -45,7 +45,16 @@ export function TasksDatatable({
       columns={columns}
       dataset={dataset}
       extendTableOptions={mergeOptions(
-        withMeta({ table: 'tasks', serviceName }),
+        withMeta({
+          table: 'tasks',
+          serviceName,
+          // phones: task name, status and the quick actions only
+          mobile: {
+            title: 'Id',
+            actions: 'Actions',
+            hidden: ['Slot', 'NodeId', 'Updated'],
+          },
+        }),
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}
       disableSelect

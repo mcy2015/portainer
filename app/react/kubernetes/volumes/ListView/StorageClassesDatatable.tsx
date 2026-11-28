@@ -7,6 +7,7 @@ import { useDeleteStorageClasses } from '@/react/kubernetes/volumes/queries/useD
 import { useSetDefaultStorageClass } from '@/react/kubernetes/volumes/queries/useSetDefaultStorageClass';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import {
   BasicTableSettings,
   RefreshableTableSettings,
@@ -57,6 +58,14 @@ export function StorageClassesDatatable() {
       dataset={storageClasses}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name, provisioner and reclaim policy, with the set-default action pinned on the right
+        mobile: {
+          title: 'name',
+          actions: 'actions',
+          hidden: ['allowVolumeExpansion', 'created'],
+        },
+      })}
       title="Storage"
       titleIcon={HardDrive}
       getRowId={(row) => `${row.name}`}

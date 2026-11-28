@@ -10,6 +10,7 @@ import { DeleteButton } from '@@/buttons/DeleteButton';
 import { refreshableSettings } from '@@/datatables/types';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
 import { useTableStateWithStorage } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { AddButton } from '@@/buttons';
 
 import { systemResourcesSettings } from '../../datatables/SystemResourcesSettings';
@@ -62,6 +63,14 @@ export function NamespacesDatatable() {
       dataset={filteredDataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: namespace name and status; the manage access link stays pinned on the right
+        mobile: {
+          title: 'Name',
+          actions: 'Actions',
+          hidden: ['ResourceQuota', 'CreationDate'],
+        },
+      })}
       isLoading={namespacesQuery.isLoading}
       title="Namespaces"
       titleIcon={Layers}

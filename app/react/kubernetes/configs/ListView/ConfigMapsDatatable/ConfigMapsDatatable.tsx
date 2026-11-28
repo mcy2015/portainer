@@ -14,6 +14,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 import { isSystemNamespace } from '@/react/kubernetes/namespaces/queries/useIsSystemNamespace';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { AddButton } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
@@ -61,6 +62,10 @@ export function ConfigMapsDatatable() {
       dataset={configMapRowData}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: name and namespace only
+        mobile: { title: 'name', hidden: ['created'] },
+      })}
       isLoading={configMapsQuery.isLoading || namespacesQuery.isLoading}
       emptyContentLabel="No ConfigMaps found"
       title="ConfigMaps"

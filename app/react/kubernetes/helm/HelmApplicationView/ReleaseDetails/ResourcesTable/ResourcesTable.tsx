@@ -4,6 +4,7 @@ import { useEnvironmentId } from '@/react/hooks/useEnvironmentId';
 import { useHelmRelease } from '@/react/kubernetes/helm/helmReleaseQueries/useHelmRelease';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import {
   createPersistedStore,
   refreshableSettings,
@@ -55,6 +56,14 @@ export function ResourcesTable() {
         columns={columns}
         includeSearch
         settingsManager={tableState}
+        extendTableOptions={withMeta({
+          // phones: name, resource type and status, with the describe action pinned on the right
+          mobile: {
+            title: 'name',
+            actions: 'actions',
+            hidden: ['statusMessage'],
+          },
+        })}
         emptyContentLabel="No resources found"
         title={
           <TextTip inline color="blue" className="!text-xs">

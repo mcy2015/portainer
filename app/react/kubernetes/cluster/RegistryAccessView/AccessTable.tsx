@@ -4,6 +4,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { Datatable } from '@@/datatables';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 
 type Item = { value: string };
@@ -36,6 +37,10 @@ export function AccessTable({
       dataset={dataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: the namespace is the only (pinned) column
+        mobile: { title: 'value' },
+      })}
       getRowId={(row) => row.value}
       renderTableActions={(selectedItems) => (
         <DeleteButton

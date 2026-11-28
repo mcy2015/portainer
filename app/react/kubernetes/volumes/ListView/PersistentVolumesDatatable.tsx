@@ -10,6 +10,7 @@ import { CreateFromManifestButton } from '@/react/kubernetes/components/CreateFr
 
 import { refreshableSettings } from '@@/datatables/types';
 import { Datatable, TableSettingsMenu } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { useTableStateWithStorage } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
 import { Modal } from '@@/modals';
@@ -61,6 +62,20 @@ export function PersistentVolumesDatatable() {
         dataset={volumes}
         columns={columns}
         settingsManager={tableState}
+        extendTableOptions={withMeta({
+          // phones: name, status and capacity, with the reclaim policy action pinned on the right
+          mobile: {
+            title: 'name',
+            actions: 'actions',
+            hidden: [
+              'accessModes',
+              'persistentVolumeReclaimPolicy',
+              'storageClassName',
+              'claim',
+              'created',
+            ],
+          },
+        })}
         title="Volumes"
         titleIcon={Database}
         getRowId={(row) => `${row.name}`}

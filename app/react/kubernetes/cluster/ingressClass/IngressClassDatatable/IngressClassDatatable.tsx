@@ -7,6 +7,7 @@ import { Button, ButtonGroup } from '@@/buttons';
 import { createPersistedStore } from '@@/datatables/types';
 import { buildConfirmButton } from '@@/modals/utils';
 import { useTableState } from '@@/datatables/useTableState';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { TextTip } from '@@/Tip/TextTip';
 
 import { IngressControllerClassMap } from '../types';
@@ -43,6 +44,10 @@ export function IngressClassDatatable({
         settingsManager={tableState}
         dataset={values || []}
         columns={columns}
+        extendTableOptions={withMeta({
+          // phones: the ingress class is the pinned title, type and availability wrap next to it
+          mobile: { title: 'name' },
+        })}
         isLoading={isLoading}
         title="Ingress Controllers"
         titleIcon={Route}
