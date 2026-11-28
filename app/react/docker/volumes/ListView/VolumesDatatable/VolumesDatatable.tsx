@@ -77,6 +77,7 @@ export function VolumesDatatable({
           isBrowseVisible,
           // phones: name and stack only
           mobile: {
+            title: 'name',
             hidden: ['Driver', 'Mount point', 'Created', 'Host', 'ownership'],
           },
         }),

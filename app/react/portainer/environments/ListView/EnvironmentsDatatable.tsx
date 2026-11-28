@@ -62,7 +62,7 @@ export function EnvironmentsDatatable({
       dataset={environmentsWithGroups}
       extendTableOptions={withMeta({
         // phones: the URL, the group and the manage-access button are on the details page
-        mobile: { hidden: ['URL', 'GroupName', 'Actions'] },
+        mobile: { title: 'Name', hidden: ['URL', 'GroupName', 'Actions'] },
       })}
       columns={columns}
       settingsManager={tableState}

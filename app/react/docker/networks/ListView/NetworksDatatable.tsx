@@ -62,6 +62,7 @@ export function NetworksDatatable({ onRemove }: Props) {
       extendTableOptions={withMeta({
         // phones: name and stack only
         mobile: {
+          title: 'name',
           hidden: [
             'Driver',
             'Attachable',

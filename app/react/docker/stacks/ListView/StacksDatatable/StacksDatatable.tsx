@@ -72,6 +72,7 @@ export function StacksDatatable({
         withMeta({
           // phones: name and type only, the rest is on the details page
           mobile: {
+            title: 'name',
             hidden: [
               'imageNotification',
               'creationDate',
