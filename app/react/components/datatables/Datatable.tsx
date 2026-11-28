@@ -1,6 +1,7 @@
 import './datatable.css';
 
 import {
+  ColumnDef,
   Table as TableInstance,
   TableState,
   useReactTable,
@@ -132,7 +133,11 @@ export function Datatable<D extends DefaultType>({
           pageSize: settings.pageSize,
           pageIndex: page || 0,
         },
-        sorting: settings.sortBy ? [settings.sortBy] : [],
+        // a persisted sort key may no longer match any column (renamed or removed upstream)
+        sorting:
+          settings.sortBy && hasColumn(allColumns, settings.sortBy.id)
+            ? [settings.sortBy]
+            : [],
 
         ...initialTableState,
 
@@ -346,4 +351,17 @@ function filterPrimitive(value: unknown, filterValueLower: string) {
 
 function getColumnCanGlobalFilter<D>(column: Column<D>): boolean {
   return column.id !== 'select';
+}
+
+// same rule as TanStack uses to derive the id of a column definition
+function hasColumn<D>(columns: Array<ColumnDef<D, unknown>>, id: string) {
+  return columns.some((column) => {
+    if (column.id) {
+      return column.id === id;
+    }
+    if ('accessorKey' in column && column.accessorKey) {
+      return String(column.accessorKey).replace('.', '_') === id;
+    }
+    return typeof column.header === 'string' && column.header === id;
+  });
 }

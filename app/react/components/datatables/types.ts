@@ -139,7 +139,15 @@ export function createPersistedStore<T extends BasicTableSettings>(
         }) as T,
       {
         name: keyBuilder(`datatable_settings_${storageKey}`),
-        version: 1,
+        version: 2,
+        // the events table used to persist the sort key "Time", which never matched a column
+        migrate: (persisted) => {
+          const state = persisted as Partial<T>;
+          if (state.sortBy?.id === 'Time') {
+            return { ...state, sortBy: { id: 'time', desc: true } } as T;
+          }
+          return state as T;
+        },
       }
     )
   );

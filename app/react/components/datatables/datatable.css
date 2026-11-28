@@ -360,20 +360,21 @@
     --pin-left: 0px;
   }
 
-  /* pinned cells need their own opaque background: the scrolling cells pass underneath */
-  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) th[data-mobile-role] {
+  /* pinned cells need their own opaque background: the scrolling cells pass underneath;
+     the scrolling cells themselves keep the normal cell behaviour (row highlight, overlays) */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) th[data-mobile-role]:not([data-mobile-role='other']) {
     position: sticky;
     z-index: 2;
     background-color: var(--bg-widget-table-color);
   }
 
-  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role] {
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role]:not([data-mobile-role='other']) {
     position: sticky;
     z-index: 1;
     background-color: var(--bg-card-color);
   }
 
-  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody tr:hover td[data-mobile-role] {
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody tr:hover td[data-mobile-role]:not([data-mobile-role='other']) {
     background-color: var(--bg-hover-table-color);
   }
 
@@ -389,6 +390,14 @@
   .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) [data-mobile-role='actions'] {
     right: 0;
     box-shadow: -2px 0 4px rgba(0, 0, 0, 0.06);
+  }
+
+  /* several actions in the pinned column stack instead of widening it */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='actions'] > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
   /* the pinned actions column is one menu button wide: drop the header label */

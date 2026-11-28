@@ -5,17 +5,6 @@
   gap: 5px;
 }
 
-@media only screen and (max-width: 767px) {
-  .sort-by-container {
-    gap: 8px;
-  }
-
-  .sort-by-element {
-    display: block;
-    min-width: 0;
-  }
-}
-
 .sort-by-element {
   display: inline-block;
 }
@@ -33,4 +22,15 @@
 :global([theme='dark']) .sort-button,
 :global([theme='highcontrast']) .sort-button {
   --text-color: var(--white-color);
+}
+
+@media only screen and (max-width: 767px) {
+  .sort-by-container {
+    gap: 8px;
+  }
+
+  .sort-by-element {
+    display: block;
+    min-width: 0;
+  }
 }

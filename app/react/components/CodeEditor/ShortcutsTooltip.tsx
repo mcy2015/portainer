@@ -43,7 +43,7 @@ export const editorConfig = {
 
 export function ShortcutsTooltip() {
   return (
-    <div className="text-muted small vertical-center ml-auto max-md:hidden">
+    <div className="text-muted small vertical-center ml-auto max-md:!hidden">
       {editorConfig[BROWSER_OS_PLATFORM].searchCmdLabel}
 
       <Tooltip message={editorConfig[BROWSER_OS_PLATFORM].tooltip} />

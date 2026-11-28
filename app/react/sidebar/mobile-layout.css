@@ -102,6 +102,26 @@ html.mobile-drawer-open {
     margin: 0;
   }
 
+  /* a group without a button (a field with its label or validity icon) stays one row: the
+     addon keeps its width, the field takes the rest */
+  .input-group:not(:has(.input-group-btn)) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .input-group:not(:has(.input-group-btn)) .input-group-addon {
+    width: auto;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-group:not(:has(.input-group-btn)) .form-control {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .input-group .input-group-addon {
     white-space: normal;
     text-align: left;
@@ -124,7 +144,7 @@ html.mobile-drawer-open {
 
   .widget .form-control,
   .widget .btn-sm:not(.btn-link),
-  .sticky-footer .btn {
+  .widget .btn-xs:not(.btn-link) {
     min-height: 40px;
   }
 
