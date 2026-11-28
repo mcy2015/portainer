@@ -25,7 +25,7 @@ export function DateRangePicker({
 }) {
   return (
     <FormControl label="Date range" errors={error}>
-      <div className="w-1/2">
+      <div className="w-1/2 max-md:w-full">
         <WojtekmajRangePicker
           format="y-MM-dd"
           className="form-control [&>div]:border-0"

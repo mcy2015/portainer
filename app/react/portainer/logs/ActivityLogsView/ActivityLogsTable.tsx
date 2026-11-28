@@ -4,6 +4,7 @@ import { History, Search } from 'lucide-react';
 import { isoDateFromTimestamp } from '@/portainer/filters/filters';
 
 import { ExpandableDatatable } from '@@/datatables/ExpandableDatatable';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { Button } from '@@/buttons';
 import { JsonTree } from '@@/JsonTree';
 
@@ -78,6 +79,10 @@ export function ActivityLogsTable({
       title="Activity logs"
       titleIcon={History}
       columns={columns}
+      extendTableOptions={withMeta({
+        // phones: time and action; who and where is in the expanded payload
+        mobile: { title: 'Timestamp', hidden: ['Username', 'Context'] },
+      })}
       dataset={dataset || []}
       isLoading={!dataset}
       settingsManager={{

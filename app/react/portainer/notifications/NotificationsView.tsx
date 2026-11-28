@@ -10,6 +10,7 @@ import { withReactQuery } from '@/react-tools/withReactQuery';
 
 import { PageHeader } from '@@/PageHeader';
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
@@ -43,6 +44,9 @@ export function NotificationsView() {
       <PageHeader title="Notifications" breadcrumbs={breadcrumbs} reload />
       <Datatable
         columns={columns}
+        extendTableOptions={withMeta({
+          mobile: { title: 'title', hidden: ['type'] },
+        })}
         title="Notifications"
         titleIcon={Bell}
         dataset={userNotifications}
