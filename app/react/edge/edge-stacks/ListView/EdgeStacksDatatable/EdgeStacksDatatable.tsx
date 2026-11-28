@@ -40,7 +40,7 @@ export function EdgeStacksDatatable() {
             'Acknowledged',
             'Images pre-pulled',
             'Deployments failed',
-            'Creation Date',
+            'CreationDate',
             'Target Version',
           ],
         },

@@ -72,10 +72,10 @@ export function PersistentVolumeClaimsDatatable() {
             title: 'name',
             actions: 'actions',
             hidden: [
-              'namespace',
               'owningApplications',
               'accessModes',
               'storageClass',
+              'storageRequest',
               'volumeName',
               'created',
             ],

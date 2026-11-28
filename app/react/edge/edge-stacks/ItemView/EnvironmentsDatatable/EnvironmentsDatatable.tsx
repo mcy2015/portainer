@@ -121,7 +121,6 @@ export function EnvironmentsDatatable() {
             'statusDate',
             'targetVersion',
             'deployedVersion',
-            'error',
             'actionStatus',
           ],
         },

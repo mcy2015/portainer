@@ -67,9 +67,9 @@ export function RoleBindingsDatatable() {
         mobile: {
           title: 'name',
           hidden: [
-            'namespace',
             'roleKind',
             'subjectKind',
+            'subjectName',
             'subjectNamespace',
             'created',
           ],

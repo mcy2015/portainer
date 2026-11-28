@@ -38,7 +38,7 @@ export function EventsDatatable({
       settingsManager={tableState}
       extendTableOptions={withMeta({
         // phones: the resource name is the pinned title, type and message wrap next to it
-        mobile: { title: 'Name', hidden: ['Date', 'Kind'] },
+        mobile: { title: 'Name', hidden: ['Date'] },
       })}
       isLoading={isLoading}
       title={title}
