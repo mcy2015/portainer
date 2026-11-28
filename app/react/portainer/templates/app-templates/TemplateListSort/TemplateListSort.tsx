@@ -37,7 +37,7 @@ export function TemplateListSort({
         <button
           className={clsx(
             styles.sortButton,
-            'max-md:min-w-10 h-[34px] max-md:h-10'
+            'h-[34px] max-md:h-10 max-md:min-w-[40px]'
           )}
           type="button"
           disabled={!value?.id}

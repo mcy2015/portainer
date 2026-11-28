@@ -13,7 +13,7 @@ import { scrollIntoHorizontalContainer } from './scroll';
 
 const tabItem = cva(
   // phones: 40px tall targets, never squeezed in the scrolling tab row
-  'inline-flex shrink-0 cursor-pointer select-none items-center gap-2 whitespace-nowrap no-underline hover:no-underline focus:no-underline transition-colors duration-150 max-md:min-h-10',
+  'inline-flex shrink-0 cursor-pointer select-none items-center gap-2 whitespace-nowrap no-underline hover:no-underline focus:no-underline transition-colors duration-150 max-md:min-h-[40px]',
   {
     variants: {
       variant: {
@@ -140,6 +140,7 @@ export function TabItem({
   });
   const itemProps = {
     className: itemClassName,
+    'aria-current': isActive ? ('page' as const) : undefined,
     'aria-disabled': disabled || undefined,
     tabIndex: disabled ? -1 : undefined,
     onClick: disabled ? undefined : onClick,
