@@ -33,7 +33,7 @@ export function Details({ team, memberships, isAdmin }: Props) {
           <Widget.Title title="Team details" icon={Users} />
 
           <Widget.Body className="no-padding">
-            <table className="table">
+            <table className="details-table table">
               <tbody>
                 <tr>
                   <td>Name</td>

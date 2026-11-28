@@ -34,7 +34,7 @@ export function SettingsView() {
     <>
       <PageHeader title="Settings" breadcrumbs="Settings" reload />
 
-      <div className="mx-4 space-y-4">
+      <div className="settings-view mx-4 space-y-4">
         {settingsQuery.data && (
           <>
             <ApplicationSettingsPanel

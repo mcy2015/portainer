@@ -206,6 +206,12 @@ html.mobile-drawer-open {
     text-transform: none;
   }
 
+  /* anchor targets of the settings page (#/settings#templates_url) must not end up under
+     the fixed header bar when scrolled into view */
+  .settings-view [id] {
+    scroll-margin-top: 60px;
+  }
+
   /* server-provided panel layouts (motd) assume a desktop width */
   .information-panel-content {
     width: auto !important;

@@ -31,11 +31,11 @@ export function TeamAssociationSelector({
   );
 
   return (
-    <div className="flex">
-      <div className="w-1/2">
+    <div className="flex max-md:flex-col">
+      <div className="w-1/2 max-md:w-full">
         <UsersList users={usersNotInTeam} disabled={disabled} teamId={teamId} />
       </div>
-      <div className="w-1/2">
+      <div className="w-1/2 max-md:w-full">
         <TeamMembersList
           teamId={teamId}
           disabled={disabled}
