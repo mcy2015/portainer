@@ -5,17 +5,18 @@ import { Icon } from '@/react/components/Icon';
 interface Props {
   stats: {
     running: number;
-    stopped: number;
     healthy: number;
+    stopped: number;
     unhealthy: number;
   };
 }
 
 export function ContainerStatus({ stats }: Props) {
   return (
-    <div className="pull-right max-md:!float-none max-md:flex max-md:flex-wrap max-md:gap-x-6">
-      <div>
-        <div className="vertical-center space-right pr-5">
+    // phones: one column at the right of the total (the card spans the whole row)
+    <div className="pull-right max-md:!float-none max-md:flex max-md:flex-col">
+      <div className="max-md:contents">
+        <div className="vertical-center space-right pr-5 max-md:!pr-0">
           <Icon icon={Power} mode="success" size="sm" />
           {stats.running} running
         </div>
@@ -24,8 +25,8 @@ export function ContainerStatus({ stats }: Props) {
           {stats.stopped} stopped
         </div>
       </div>
-      <div>
-        <div className="vertical-center space-right pr-5">
+      <div className="max-md:contents">
+        <div className="vertical-center space-right pr-5 max-md:!pr-0">
           <Icon icon={Heart} mode="success" size="sm" />
           {stats.healthy} healthy
         </div>

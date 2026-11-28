@@ -75,6 +75,9 @@ export function DashboardView() {
             icon={BoxIcon}
             type="Container"
             value={dashboardStats.containers.total}
+            // phones: the card with the status details takes the whole first row, so the other
+            // cards form an even grid
+            wide
             data-cy="containers"
           >
             <ContainerStatus stats={dashboardStats.containers} />

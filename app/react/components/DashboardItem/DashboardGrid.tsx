@@ -1,5 +1,8 @@
 import { PropsWithChildren } from 'react';
 
 export function DashboardGrid({ children }: PropsWithChildren<unknown>) {
-  return <div className="grid grid-cols-2 gap-3">{children}</div>;
+  // phones: every row as tall as the tallest one, so all cards are the same height
+  return (
+    <div className="grid grid-cols-2 gap-3 max-md:auto-rows-fr">{children}</div>
+  );
 }

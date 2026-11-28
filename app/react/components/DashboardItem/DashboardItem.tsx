@@ -14,6 +14,8 @@ interface Props extends IconProps, AutomationTestingProps {
   isLoading?: boolean;
   isRefetching?: boolean;
   value?: number;
+  /** takes the whole first row on phones (the card with details) */
+  wide?: boolean;
   to?: string;
   params?: object;
   children?: ReactNode;
@@ -26,6 +28,7 @@ export function DashboardItem({
   isLoading,
   isRefetching,
   value,
+  wide,
   to,
   params,
   children,
@@ -96,8 +99,14 @@ export function DashboardItem({
           </div>
         </div>
 
-        {/* extra info sits next to the total on desktop, below it on phones */}
-        <div className="ml-auto max-md:ml-0 max-md:w-full max-md:pt-2">
+        {/* extra info sits next to the total on desktop; on phones below it, except in the
+            card that takes the whole row, where it is a column at the right */}
+        <div
+          className={clsx(
+            'ml-auto',
+            wide ? 'max-md:pt-0' : 'max-md:ml-0 max-md:w-full max-md:pt-2'
+          )}
+        >
           {children}
         </div>
       </div>
@@ -108,7 +117,10 @@ export function DashboardItem({
     return (
       <Link
         to={to}
-        className="!no-underline"
+        className={clsx(
+          '!no-underline',
+          wide && 'max-md:order-first max-md:col-span-2'
+        )}
         params={params}
         data-cy={`${dataCy}-link`}
       >
