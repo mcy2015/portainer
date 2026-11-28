@@ -68,6 +68,50 @@ html.mobile-drawer-open {
     white-space: nowrap;
   }
 
+  /* Bootstrap 3 input groups are a table row of addon / input / button: stack them, each full
+     width (the registry prefix of an image field, the field, then its button) */
+  .input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .input-group .input-group-addon,
+  .input-group .form-control,
+  .input-group .input-group-btn,
+  .input-group .input-group-btn > .btn {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  .input-group .input-group-addon {
+    white-space: normal;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding-left: 0;
+  }
+
+  .input-group .input-group-btn {
+    /* Bootstrap removes the whitespace between buttons by zeroing the font size */
+    font-size: 14px;
+  }
+
+  /* 16px inputs: iOS Safari zooms the page when a smaller input is focused */
+  .widget .form-control,
+  .searchBar .searchInput {
+    font-size: 16px;
+  }
+
+  /* pager buttons and the page size select: finger-sized */
+  .pagination > li > button,
+  .datatable .footer select {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
   /* Bootstrap 3 button groups are a single non-wrapping row of floated buttons:
      let them wrap and give every button its own corners */
   .btn-group {

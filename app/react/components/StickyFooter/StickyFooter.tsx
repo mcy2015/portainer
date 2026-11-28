@@ -51,7 +51,8 @@ export function StickyFooter({
  * `StickyFooter` inside a page or form.
  */
 function Container({ children }: PropsWithChildren<unknown>) {
-  return <div className="pb-20">{children}</div>;
+  // phones: the 64px bar sits on top of the 56px tab bar
+  return <div className="pb-20 max-md:pb-36">{children}</div>;
 }
 
 StickyFooter.Container = Container;

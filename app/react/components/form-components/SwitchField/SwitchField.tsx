@@ -50,7 +50,11 @@ export function SwitchField({
   return (
     <div className={clsx(styles.root, fieldClass)}>
       <label
-        className={clsx('space-right control-label !p-0 text-left', labelClass)}
+        // phones: the label takes the remaining width so the switch stays at the right edge
+        className={clsx(
+          'space-right control-label !p-0 text-left max-md:min-w-0 max-md:flex-1',
+          labelClass
+        )}
         htmlFor={toggleId}
       >
         {label}

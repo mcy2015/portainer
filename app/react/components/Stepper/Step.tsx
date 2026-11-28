@@ -39,7 +39,7 @@ export function Step({
   const stepState = getStepState({ isActive, isCompleted });
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 max-md:shrink-0">
       <button
         type="button"
         onClick={() => isClickable && onStepClick?.(index)}

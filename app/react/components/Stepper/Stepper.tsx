@@ -14,7 +14,8 @@ export function Stepper({ currentStepIndex, steps, onStepClick }: Props) {
   return (
     <nav
       aria-label="Progress steps"
-      className="flex flex-wrap items-center gap-2"
+      /* phones: one scrolling row instead of steps wrapping with dangling connectors */
+      className="flex flex-wrap items-center gap-2 max-md:flex-nowrap max-md:overflow-x-auto"
     >
       {steps.map((step, index) => (
         <Step
