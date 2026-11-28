@@ -24,7 +24,7 @@ import { useContainers } from '../../queries/useContainers';
 import { ContainersDatatableActions } from './ContainersDatatableActions';
 import { ContainersDatatableSettings } from './ContainersDatatableSettings';
 import { RowProvider } from './RowContext';
-import { useColumns } from './columns';
+import { mobileLayout, useColumns } from './columns';
 import { createStore } from './datatable-store';
 
 const storageKey = 'containers';
@@ -95,24 +95,7 @@ export function ContainersDatatable({
           )}
           dataset={containersQuery.data || []}
           extendTableOptions={mergeOptions(
-            withMeta({
-              // phones: name is the pinned title column, quick actions the pinned actions column,
-              // everything else is hidden so the row fits the screen
-              mobile: {
-                title: 'name',
-                actions: 'actions',
-                hidden: [
-                  'stack',
-                  'image',
-                  'created',
-                  'ip',
-                  'host',
-                  'gpus',
-                  'ports',
-                  'ownership',
-                ],
-              },
-            }),
+            withMeta({ mobile: mobileLayout }),
             withColumnFilters(
               tableState.columnFilters,
               tableState.setColumnFilters

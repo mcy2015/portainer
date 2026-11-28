@@ -2,13 +2,17 @@ import { Box } from 'lucide-react';
 
 import { ContainerListViewModel } from '@/react/docker/containers/types';
 import { createStore } from '@/react/docker/containers/ListView/ContainersDatatable/datatable-store';
-import { useColumns } from '@/react/docker/containers/ListView/ContainersDatatable/columns';
+import {
+  mobileLayout,
+  useColumns,
+} from '@/react/docker/containers/ListView/ContainersDatatable/columns';
 import { ContainersDatatableActions } from '@/react/docker/containers/ListView/ContainersDatatable/ContainersDatatableActions';
 import { ContainersDatatableSettings } from '@/react/docker/containers/ListView/ContainersDatatable/ContainersDatatableSettings';
 import { useShowGPUsColumn } from '@/react/docker/containers/utils';
 import { useCurrentEnvironment } from '@/react/hooks/useCurrentEnvironment';
 
 import { Datatable, Table } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import {
   buildAction,
   QuickActionsSettings,
@@ -67,6 +71,7 @@ export function StackContainersDatatable({ stackName }: Props) {
           titleIcon={Box}
           settingsManager={tableState}
           columns={columns}
+          extendTableOptions={withMeta({ mobile: mobileLayout })}
           renderTableActions={(selectedRows) => (
             <ContainersDatatableActions
               selectedItems={selectedRows}
