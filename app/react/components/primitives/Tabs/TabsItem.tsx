@@ -5,10 +5,15 @@ import {
   createContext,
   PropsWithChildren,
   useContext,
+  useEffect,
+  useRef,
 } from 'react';
 
+import { scrollIntoHorizontalContainer } from './scroll';
+
 const tabItem = cva(
-  'inline-flex cursor-pointer select-none items-center gap-2 whitespace-nowrap no-underline hover:no-underline focus:no-underline transition-colors duration-150',
+  // phones: 40px tall targets, never squeezed in the scrolling tab row
+  'inline-flex shrink-0 cursor-pointer select-none items-center gap-2 whitespace-nowrap no-underline hover:no-underline focus:no-underline transition-colors duration-150 max-md:min-h-10',
   {
     variants: {
       variant: {
@@ -117,21 +122,50 @@ export function TabItem({
   const ctx = useContext(TabContext);
   const variant = variantProp ?? ctx.variant;
   const size = sizeProp ?? ctx.size;
+  const ref = useRef<HTMLButtonElement>(null);
 
-  const Component = asChild ? Slot : 'button';
+  // keep the active tab in view when the tab row scrolls sideways (phones)
+  useEffect(() => {
+    if (isActive && ref.current) {
+      scrollIntoHorizontalContainer(ref.current);
+    }
+  }, [isActive]);
+
+  const itemClassName = tabItem({
+    variant,
+    size,
+    isActive,
+    disabled,
+    className,
+  });
+  const itemProps = {
+    className: itemClassName,
+    'aria-disabled': disabled || undefined,
+    tabIndex: disabled ? -1 : undefined,
+    onClick: disabled ? undefined : onClick,
+    ...ariaProps,
+  };
+
+  if (asChild) {
+    // the wrapper (display: contents, so no box) only carries the ref: Slot forwards refs to
+    // the child, which may be a function component that cannot take one
+    return (
+      <span ref={ref} className="contents">
+        {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+        <Slot {...itemProps}>{children}</Slot>
+      </span>
+    );
+  }
 
   return (
-    <Component
-      className={tabItem({ variant, size, isActive, disabled, className })}
-      type={asChild ? undefined : 'button'}
+    <button
+      ref={ref}
+      type="button"
       disabled={disabled || undefined}
-      aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : undefined}
-      onClick={disabled ? undefined : onClick}
       // eslint-disable-next-line react/jsx-props-no-spreading
-      {...ariaProps}
+      {...itemProps}
     >
       {children}
-    </Component>
+    </button>
   );
 }

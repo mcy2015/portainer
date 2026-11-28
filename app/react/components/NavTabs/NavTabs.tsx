@@ -1,7 +1,8 @@
 import clsx from 'clsx';
-import { ComponentProps, ReactNode } from 'react';
+import { ComponentProps, ReactNode, useEffect, useRef } from 'react';
 
 import { Button } from '@@/buttons';
+import { scrollIntoHorizontalContainer } from '@@/primitives/Tabs/scroll';
 
 import styles from './NavTabs.module.css';
 
@@ -31,10 +32,21 @@ export function NavTabs<T extends string | number = string>({
   justified = false,
 }: Props<T>) {
   const selected = options.find((option) => option.id === selectedId);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // phones: the tab list scrolls sideways instead of wrapping (mobile-layout.css); keep the
+  // active tab in view
+  useEffect(() => {
+    const active = listRef.current?.querySelector('li.active');
+    if (active) {
+      scrollIntoHorizontalContainer(active as HTMLElement);
+    }
+  }, [selectedId]);
 
   return (
     <div>
       <ul
+        ref={listRef}
         className={clsx('nav', `nav-${type}`, { 'nav-justified': justified })}
       >
         {options.map(

@@ -45,6 +45,29 @@ html.mobile-drawer-open {
 }
 
 @media only screen and (max-width: 767px) {
+  /* Bootstrap 3 tab lists float their items and wrap into several rows: on phones they scroll
+     sideways in one row instead (the active tab is scrolled into view by the components) */
+  .nav-tabs,
+  .nav-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-tabs > li,
+  .nav-pills > li {
+    float: none;
+    flex-shrink: 0;
+  }
+
+  .nav-tabs > li > a,
+  .nav-pills > li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
   /* Bootstrap 3 button groups are a single non-wrapping row of floated buttons:
      let them wrap and give every button its own corners */
   .btn-group {
