@@ -44,6 +44,7 @@ export function ActionLinksRow({ containerId }: Props) {
               }}
               data-cy="container-logs-link"
               color="link"
+              className="max-md:!h-10"
             >
               <Icon icon={FileText} className="lucide space-right" />
               Logs
@@ -60,6 +61,7 @@ export function ActionLinksRow({ containerId }: Props) {
               }}
               data-cy="container-inspect-link"
               color="link"
+              className="max-md:!h-10"
             >
               <Icon icon={Info} className="lucide space-right" />
               Inspect
@@ -76,6 +78,7 @@ export function ActionLinksRow({ containerId }: Props) {
               }}
               data-cy="container-stats-link"
               color="link"
+              className="max-md:!h-10"
             >
               <Icon icon={BarChart2} className="lucide space-right" />
               Stats
@@ -92,6 +95,7 @@ export function ActionLinksRow({ containerId }: Props) {
               }}
               data-cy="container-console-link"
               color="link"
+              className="max-md:!h-10"
             >
               <Icon icon={Terminal} className="lucide space-right" />
               Console
@@ -108,6 +112,7 @@ export function ActionLinksRow({ containerId }: Props) {
               }}
               data-cy="container-attach-link"
               color="link"
+              className="max-md:!h-10"
             >
               <Icon icon={Paperclip} className="lucide space-right" />
               Attach

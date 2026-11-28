@@ -410,6 +410,25 @@
     display: none;
   }
 
+  /* header controls: sorting, filtering and the settings menu are finger-sized */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) thead th button,
+  .datatable .table-setting-menu-btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) thead th button {
+    justify-content: center;
+  }
+
+  /* an expanded row (one cell without a role) stays anchored at the left edge when the table
+     scrolls, instead of running under the pinned columns */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tbody > tr:not(:has(> [data-mobile-role])) > td {
+    position: sticky;
+    left: 0;
+    background-color: var(--bg-card-color);
+  }
+
   /* long names must not widen the pinned area: 150px (120px next to an actions column), the
      name cut with an ellipsis, anything after it (a tag) wraps to a second line */
   .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='title'] {

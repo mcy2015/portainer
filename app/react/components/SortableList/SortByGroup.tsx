@@ -70,7 +70,7 @@ export function SortByGroup<TSortKey extends string>({
 }
 
 const baseBtn = clsx(
-  'px-4 py-1.5 align-middle text-xs font-medium transition-colors max-md:py-2'
+  'px-4 py-1.5 align-middle text-xs font-medium transition-colors max-md:!h-10'
 );
 const activeBtn = clsx(
   'z-10 rounded-md border-none font-medium',

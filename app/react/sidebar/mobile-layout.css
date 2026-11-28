@@ -144,8 +144,37 @@ html.mobile-drawer-open {
 
   .widget .form-control,
   .widget .btn-sm:not(.btn-link),
+  .widget .btn-md:not(.btn-link),
   .widget .btn-xs:not(.btn-link) {
     min-height: 40px;
+  }
+
+  /* page header: the breadcrumb home icon, the documentation button and the notification /
+     user menu buttons are finger-sized targets */
+  .breadcrumbs > a:first-child,
+  [data-cy='context-help-button'],
+  [data-cy='notificationsMenu-button'],
+  [data-cy='userMenu-button'] {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .breadcrumbs > a:first-child,
+  [data-cy='context-help-button'] {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* the clear button of a search field, native selects, the business feature badge */
+  [data-cy$='search-clear-button'],
+  select {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .be-indicator {
+    min-height: 36px;
   }
 
   .sticky-footer .btn {

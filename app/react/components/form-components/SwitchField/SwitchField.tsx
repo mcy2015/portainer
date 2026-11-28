@@ -48,11 +48,19 @@ export function SwitchField({
   const toggleName = name ? `toggle_${name}` : '';
 
   return (
-    <div className={clsx(styles.root, fieldClass)}>
+    <div
+      className={clsx(
+        styles.root,
+        'max-md:flex-wrap max-md:gap-y-1',
+        fieldClass
+      )}
+    >
       <label
-        // phones: the label takes the remaining width so the switch stays at the right edge
+        // phones: the label takes the remaining width so the switch stays at the right edge;
+        // with a feature badge next to the switch the label keeps at least half the row and the
+        // two wrap under it instead of squeezing the label to three lines
         className={clsx(
-          'space-right control-label !p-0 text-left max-md:min-w-0 max-md:flex-1',
+          'space-right control-label !p-0 text-left max-md:min-w-[50%] max-md:flex-1',
           labelClass
         )}
         htmlFor={toggleId}
