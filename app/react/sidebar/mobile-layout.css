@@ -68,6 +68,22 @@ html.mobile-drawer-open {
     white-space: nowrap;
   }
 
+  /* breadcrumbs: only the home icon and the linked parent crumb stay - the current item is
+     already the page title below; without any linked crumb the last one is kept */
+  .breadcrumbs > span {
+    display: none;
+  }
+
+  .breadcrumbs > span:has(a),
+  .breadcrumbs:not(:has(span a)) > span:last-child {
+    display: inline-flex;
+    max-width: 60vw;
+  }
+
+  .breadcrumbs > svg:nth-of-type(n + 2) {
+    display: none;
+  }
+
   /* Bootstrap 3 input groups are a table row of addon / input / button: stack them, each full
      width (the registry prefix of an image field, the field, then its button) */
   .input-group {
