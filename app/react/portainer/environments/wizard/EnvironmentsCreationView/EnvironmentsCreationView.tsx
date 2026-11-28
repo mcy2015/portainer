@@ -72,7 +72,7 @@ export function EnvironmentCreationView() {
   const isDockerStandalone = currentStep.id === 'dockerStandalone';
 
   return (
-    <div className="pb-20">
+    <div className="pb-20 max-md:pb-36">
       <PageHeader
         title="Quick Setup"
         breadcrumbs={[{ label: 'Environment Wizard' }]}
