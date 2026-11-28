@@ -23,7 +23,7 @@ export function EditButtons({ environment }: { environment: Environment }) {
 
   const buttonsClasses = clsx(
     '!ml-0 h-full w-full !rounded-none',
-    'max-md:h-9 max-md:w-9 max-md:!rounded-lg',
+    'max-md:h-10 max-md:w-10 max-md:!rounded-lg',
     'hover:bg-gray-3',
     'th-dark:hover:bg-gray-9',
     'th-highcontrast:hover:bg-white th-highcontrast:hover:text-black'

@@ -98,8 +98,30 @@ html.mobile-drawer-open {
   .input-group .input-group-btn,
   .input-group .input-group-btn > .btn {
     display: block;
-    width: 100%;
     margin: 0;
+  }
+
+  /* a group with a button: the addon (a registry domain) takes the first line, the field and
+     its button share the second one */
+  .input-group:has(.input-group-btn) .input-group-addon,
+  .input-group:has(.input-group-btn) .form-control,
+  .input-group:has(.input-group-btn) .input-group-btn,
+  .input-group:has(.input-group-btn) .input-group-btn > .btn {
+    width: auto;
+  }
+
+  .input-group:has(.input-group-btn) .input-group-addon {
+    flex: 0 0 100%;
+  }
+
+  .input-group:has(.input-group-btn) .form-control {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .input-group:has(.input-group-btn) .input-group-btn,
+  .input-group:has(.input-group-btn) .input-group-btn > .btn {
+    flex: 0 0 auto;
   }
 
   /* a group without a button (a field with its label or validity icon) stays one row: the
@@ -167,7 +189,7 @@ html.mobile-drawer-open {
   }
 
   /* the clear button of a search field, native selects, the business feature badge */
-  [data-cy$='search-clear-button'],
+  [data-cy$='-clear-button'],
   select {
     min-width: 40px;
     min-height: 40px;
@@ -184,8 +206,19 @@ html.mobile-drawer-open {
   /* pager buttons and the page size select: finger-sized */
   .pagination > li > button,
   .datatable .footer select {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  /* link-styled buttons inside a table (add a user to a team, copy) and the actions of a
+     pinned actions cell */
+  table .btn-link,
+  .datatable td[data-mobile-role='actions'] .btn {
     min-height: 36px;
-    min-width: 36px;
+  }
+
+  .datatable td[data-mobile-role='actions'] .btn:not(.btn-link) {
+    min-height: 40px;
   }
 
   /* Bootstrap 3 button groups are a single non-wrapping row of floated buttons:
