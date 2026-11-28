@@ -26,11 +26,11 @@ export function CollapseExpandButton({
       aria-label={isExpanded ? 'Collapse' : 'Expand'}
       aria-expanded={isExpanded}
       type="button"
-      className="group !ml-0 flex flex-none items-center border-none bg-transparent p-0"
+      className="group !ml-0 flex flex-none items-center border-none bg-transparent p-0 max-md:!h-10 max-md:!w-10 max-md:justify-center"
       // eslint-disable-next-line react/jsx-props-no-spreading
       {...props}
     >
-      <div className="flex items-center rounded-full p-[3px] transition ease-in-out group-hover:bg-blue-5 group-hover:bg-opacity-10 be:group-hover:bg-gray-5 be:group-hover:bg-opacity-10 group-hover:th-dark:bg-gray-true-7">
+      <div className="flex items-center rounded-full p-[3px] transition ease-in-out group-hover:bg-blue-5 group-hover:bg-opacity-10 be:group-hover:bg-gray-5 be:group-hover:bg-opacity-10 group-hover:th-dark:bg-gray-true-7 max-md:!p-3">
         <Icon
           icon={ChevronDown}
           size="md"
