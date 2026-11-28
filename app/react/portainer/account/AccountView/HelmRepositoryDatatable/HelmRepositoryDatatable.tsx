@@ -6,6 +6,7 @@ import { isPureAdmin } from '@/portainer/users/user.helpers';
 
 import { Link } from '@@/Link';
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 import { TextTip } from '@@/Tip/TextTip';
@@ -65,6 +66,9 @@ export function HelmRepositoryDatatable() {
       description={<HelmDatatableDescription isAdmin={isAdminUser} />}
       settingsManager={tableState}
       columns={columns}
+      extendTableOptions={withMeta({
+        mobile: { title: 'url' },
+      })}
       title="Helm repositories"
       titleIcon={helm}
       titleId="helm-repositories"

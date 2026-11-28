@@ -5,6 +5,7 @@ import _ from 'lodash';
 import { RoleTypes } from '@/portainer/rbac/models/role';
 
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 import { BEFeatureIndicator } from '@@/BEFeatureIndicator';
@@ -33,6 +34,9 @@ export function RbacRolesDatatable({
       titleIcon={FileCode}
       dataset={dataset || []}
       columns={columns}
+      extendTableOptions={withMeta({
+        mobile: { title: 'Name' },
+      })}
       isLoading={!dataset}
       settingsManager={tableState}
       disableSelect

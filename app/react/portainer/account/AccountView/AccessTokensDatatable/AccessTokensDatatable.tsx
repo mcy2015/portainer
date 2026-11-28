@@ -1,6 +1,7 @@
 import { Key } from 'lucide-react';
 
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -19,6 +20,10 @@ export function AccessTokensDatatable() {
   return (
     <Datatable
       columns={columns}
+      extendTableOptions={withMeta({
+        // phones: description and creation date
+        mobile: { title: 'description', hidden: ['prefix', 'lastUsed'] },
+      })}
       isLoading={query.isLoading}
       dataset={query.data || []}
       settingsManager={tableState}
