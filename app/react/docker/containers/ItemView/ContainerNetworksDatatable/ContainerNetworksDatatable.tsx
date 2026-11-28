@@ -65,6 +65,12 @@ export function ContainerNetworksDatatable({
         withMeta({
           table: 'container-networks',
           containerId,
+          // phones: network name and the disconnect action only
+          mobile: {
+            title: 'name',
+            actions: 'Actions',
+            hidden: ['ip', 'gateway', 'macAddress'],
+          },
         })
       )}
       data-cy="container-networks-datatable"

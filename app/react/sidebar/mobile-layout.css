@@ -115,10 +115,21 @@ html.mobile-drawer-open {
     font-size: 14px;
   }
 
-  /* 16px inputs: iOS Safari zooms the page when a smaller input is focused */
+  /* 16px inputs: iOS Safari zooms the page when a smaller input is focused; finger-sized
+     controls (text links excluded) */
   .widget .form-control,
   .searchBar .searchInput {
     font-size: 16px;
+  }
+
+  .widget .form-control,
+  .widget .btn-sm:not(.btn-link),
+  .sticky-footer .btn {
+    min-height: 40px;
+  }
+
+  .sticky-footer .btn {
+    min-height: 44px;
   }
 
   /* pager buttons and the page size select: finger-sized */

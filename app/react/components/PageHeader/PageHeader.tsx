@@ -67,7 +67,7 @@ export function PageHeader({
                   color="none"
                   size="large"
                   onClick={onClickedRefresh}
-                  className="m-0 p-0 focus:text-inherit"
+                  className="m-0 p-0 focus:text-inherit max-md:!h-10 max-md:!w-10"
                   disabled={loading}
                   title="Refresh page"
                   data-cy="refresh-page-button"

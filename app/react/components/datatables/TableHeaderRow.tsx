@@ -35,9 +35,7 @@ export function TableHeaderRow<D extends DefaultType = DefaultType>({
         return (
           <TableHeaderCell
             className={className}
-            data-mobile-role={
-              mobileRoles[index] === 'other' ? undefined : mobileRoles[index]
-            }
+            data-mobile-role={mobileRoles[index]}
             style={{
               width,
             }}

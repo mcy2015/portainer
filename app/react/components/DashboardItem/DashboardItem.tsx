@@ -34,7 +34,7 @@ export function DashboardItem({
   const Item = (
     <div
       className={clsx(
-        'relative rounded-lg border border-solid p-3',
+        'relative rounded-lg border border-solid p-3 max-md:h-full',
         'border-gray-5 bg-gray-2 hover:border-blue-7 hover:bg-blue-2',
         'th-dark:border-gray-neutral-8 th-dark:bg-gray-iron-10 th-dark:hover:border-blue-8 th-dark:hover:bg-gray-10',
         'th-highcontrast:border-white th-highcontrast:bg-black th-highcontrast:hover:border-blue-8 th-highcontrast:hover:bg-gray-11'

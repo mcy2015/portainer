@@ -186,7 +186,7 @@ export function InputList<T = DefaultType>({
               disabled={disabled}
               type="button"
               color="default"
-              className="!ml-0"
+              className="!ml-0 max-md:!h-10"
               size="small"
               icon={Plus}
               data-cy={`${dataCy}AddButton`}
@@ -219,7 +219,10 @@ function DefaultItem({
       <Input
         value={item.value}
         onChange={(e) => onChange({ value: e.target.value })}
-        className={clsx('!w-full', item.needsDeletion && 'striked')}
+        className={clsx(
+          '!w-full max-md:!w-auto max-md:flex-1',
+          item.needsDeletion && 'striked'
+        )}
         disabled={disabled || item.needsDeletion}
         readOnly={readOnly}
         data-cy={`${dataCy}RemoveButton_${index}`}

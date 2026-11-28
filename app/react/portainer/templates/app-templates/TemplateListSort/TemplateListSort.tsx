@@ -20,7 +20,7 @@ export function TemplateListSort({
 }: Props) {
   return (
     <div className={styles.sortByContainer}>
-      <div className={styles.sortByElement}>
+      <div className={clsx(styles.sortByElement, 'max-md:flex-1')}>
         <PortainerSelect
           placeholder={placeholder}
           options={options.map((id) => ({ label: id, value: id }))}
@@ -35,7 +35,10 @@ export function TemplateListSort({
       </div>
       <div className={styles.sortByElement}>
         <button
-          className={clsx(styles.sortButton, 'h-[34px]')}
+          className={clsx(
+            styles.sortButton,
+            'max-md:min-w-10 h-[34px] max-md:h-10'
+          )}
           type="button"
           disabled={!value?.id}
           onClick={(e) => {

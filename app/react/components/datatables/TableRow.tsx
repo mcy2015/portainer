@@ -36,7 +36,7 @@ export function TableRow<D extends DefaultType = DefaultType>({
             key={cell.id}
             className={className}
             style={{ width }}
-            data-mobile-role={mobileRole === 'other' ? undefined : mobileRole}
+            data-mobile-role={mobileRole}
           >
             {flexRender(cell.column.columnDef.cell, cell.getContext())}
           </td>

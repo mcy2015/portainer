@@ -56,6 +56,7 @@ export function CustomTemplatesListItem({
                   },
                 }}
                 icon={Edit}
+                className="max-md:!h-10"
                 data-cy={`custom-templates-edit-button-${template.Id}`}
               >
                 Edit
@@ -68,6 +69,7 @@ export function CustomTemplatesListItem({
                 }}
                 color="dangerlight"
                 icon={Trash2}
+                className="max-md:!h-10"
               >
                 Delete
               </Button>

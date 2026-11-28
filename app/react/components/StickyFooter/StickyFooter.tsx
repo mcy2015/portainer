@@ -33,6 +33,7 @@ export function StickyFooter({
     <div
       className={clsx(
         styles.actionBar,
+        'sticky-footer',
         'fixed z-40 h-16',
         'flex items-center px-6',
         'border-t border-[var(--border-widget-color)] bg-[var(--bg-widget-color)]',

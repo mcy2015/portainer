@@ -5,6 +5,7 @@ import { EventMessage } from 'docker-types';
 import { isoDateFromTimestamp } from '@/portainer/filters/filters';
 
 import { Datatable } from '@@/datatables';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { createPersistedStore } from '@@/datatables/types';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -30,7 +31,7 @@ export const columns = [
 
 const tableKey = 'docker-events';
 const settingsStore = createPersistedStore(tableKey, {
-  id: 'Time',
+  id: 'time',
   desc: true,
 });
 
@@ -47,6 +48,10 @@ export function EventsDatatable({
       isLoading={!dataset}
       columns={columns}
       settingsManager={tableState}
+      extendTableOptions={withMeta({
+        // phones: the date is the pinned title column, the details wrap next to it
+        mobile: { title: 'time', hidden: ['Type'] },
+      })}
       title="Events"
       titleIcon={Clock}
       disableSelect

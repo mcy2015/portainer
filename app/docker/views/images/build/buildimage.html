@@ -36,35 +36,35 @@
                 <div class="form-group">
                   <div class="col-sm-12">
                     <div class="col-sm-12 form-inline" class="mt-2.5">
-                      <div ng-repeat="item in formValues.ImageNames track by $index" class="mt-1">
+                      <div ng-repeat="item in formValues.ImageNames track by $index" class="mt-1 max-md:flex max-md:flex-wrap max-md:items-start max-md:gap-2">
                         <!-- name-input -->
-                        <div class="input-group col-sm-5 input-group-sm">
-                          <span class="input-group-addon">name</span>
+                        <div class="input-group col-sm-5 input-group-sm max-md:!w-auto max-md:min-w-0 max-md:flex-1 max-md:!flex-nowrap">
+                          <span class="input-group-addon max-md:!w-auto">name</span>
                           <input
                             type="text"
-                            class="form-control"
+                            class="form-control max-md:!w-auto max-md:min-w-0 max-md:flex-1"
                             ng-model="item.Name"
                             ng-change="checkName($index)"
                             placeholder="e.g. my-image:my-tag"
                             auto-focus
                             data-cy="image-name-input"
                           />
-                          <span class="input-group-addon" ng-if="!item.Valid">
+                          <span class="input-group-addon max-md:!w-auto" ng-if="!item.Valid">
                             <pr-icon icon="'x'" mode="'danger'"></pr-icon>
                           </span>
-                          <span class="input-group-addon" ng-if="item.Valid">
+                          <span class="input-group-addon max-md:!w-auto" ng-if="item.Valid">
                             <pr-icon icon="'check'" mode="'success'"></pr-icon>
                           </span>
                         </div>
                         <!-- !name-input -->
                         <!-- actions -->
-                        <div class="input-group col-sm-2 input-group-sm">
-                          <button class="btn btn-dangerlight btn-only-icon" type="button" ng-click="removeImageName($index)">
+                        <div class="input-group col-sm-2 input-group-sm max-md:!w-auto max-md:shrink-0 max-md:!flex-nowrap">
+                          <button class="btn btn-dangerlight btn-only-icon max-md:!h-10 max-md:!w-10" type="button" ng-click="removeImageName($index)">
                             <pr-icon icon="'trash-2'"></pr-icon>
                           </button>
                         </div>
                         <!-- !actions -->
-                        <div class="small text-warning" ng-if="!item.Valid">
+                        <div class="small text-warning max-md:basis-full" ng-if="!item.Valid">
                           <pr-icon icon="'alert-triangle'" mode="'warning'"></pr-icon>
                           <span ng-if="!item.Unique">The image name must be unique</span>
                           <span ng-if="item.Unique"

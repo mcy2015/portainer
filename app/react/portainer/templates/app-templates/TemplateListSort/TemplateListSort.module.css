@@ -5,6 +5,17 @@
   gap: 5px;
 }
 
+@media only screen and (max-width: 767px) {
+  .sort-by-container {
+    gap: 8px;
+  }
+
+  .sort-by-element {
+    display: block;
+    min-width: 0;
+  }
+}
+
 .sort-by-element {
   display: inline-block;
 }

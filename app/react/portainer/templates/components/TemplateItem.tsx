@@ -54,8 +54,8 @@ export function TemplateItem({
             className="blocklist-item-logo"
           />
         </div>
-        <div className="col-sm-12 flex flex-wrap justify-between">
-          <div className="blocklist-item-line gap-2">
+        <div className="col-sm-12 flex flex-wrap justify-between max-md:min-w-0 max-md:flex-1">
+          <div className="blocklist-item-line gap-2 max-md:flex-wrap">
             <span className="blocklist-item-title">{template.Title}</span>
             <div className="space-left blocklist-item-subtitle inline-flex items-center">
               <div className="vertical-center gap-1">
@@ -84,7 +84,7 @@ export function TemplateItem({
               {typeLabel}
             </div>
           </div>
-          <div className="blocklist-item-line w-full">
+          <div className="blocklist-item-line w-full max-md:flex-col max-md:gap-1">
             <span className="blocklist-item-desc">{template.Description}</span>
             {template.Categories && template.Categories.length > 0 && (
               <span className="small text-muted">
@@ -94,7 +94,7 @@ export function TemplateItem({
           </div>
         </div>
       </BlocklistItem>
-      <span className="absolute inset-y-0 right-0 justify-end">
+      <span className="absolute inset-y-0 right-0 justify-end max-md:static max-md:flex max-md:justify-end">
         {renderActions}
       </span>
     </div>

@@ -72,7 +72,7 @@ export function AccessControlPanelDetails({
       )}`;
 
   return (
-    <table className="table">
+    <table className="details-table table">
       <tbody>
         <tr data-cy="access-ownership">
           <td className="w-1/5">Ownership</td>
