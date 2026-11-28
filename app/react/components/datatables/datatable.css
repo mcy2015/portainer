@@ -396,9 +396,28 @@
     display: none;
   }
 
-  /* long names must not widen the pinned area: 150px, ellipsis */
+  /* columns a table hides on phones (withMeta mobile.hidden) */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) [data-mobile-role='hidden'] {
+    display: none;
+  }
+
+  /* long names must not widen the pinned area: 150px (120px next to an actions column), the
+     name cut with an ellipsis, anything after it (a tag) wraps to a second line */
   .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='title'] {
-    max-width: 150px;
+    width: 150px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) tr:has(td[data-mobile-role='actions']) td[data-mobile-role='title'] {
+    width: 120px;
+  }
+
+  /* the scrolling columns wrap instead of running under the pinned ones, so a table that hides
+     its low-priority columns (withMeta mobile.hidden) fits the screen without scrolling */
+  .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='other'] {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .datatable .table-responsive table.nowrap-cells:not(.inner-datatable *) td[data-mobile-role='title'] > a {

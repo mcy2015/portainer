@@ -17,6 +17,7 @@ import { useTableState } from '@@/datatables/useTableState';
 import { AddButton } from '@@/buttons';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
 import { mergeOptions } from '@@/datatables/extend-options/mergeOptions';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { withColumnFilters } from '@@/datatables/extend-options/withColumnFilters';
 
 import { useImages } from '../../queries/useImages';
@@ -65,6 +66,13 @@ export function ImagesDatatable({
       titleIcon={List}
       data-cy="docker-images-datatable"
       extendTableOptions={mergeOptions(
+        withMeta({
+          // phones: tags identify an image, the id does not
+          mobile: {
+            title: 'tags',
+            hidden: ['id', 'created', 'nodeName', 'ownership'],
+          },
+        }),
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}
       renderTableActions={(selectedItems) => (

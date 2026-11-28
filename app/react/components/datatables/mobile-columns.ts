@@ -8,12 +8,22 @@ import { DefaultType } from './types';
  * datatable.css): the checkbox / expand columns and the title column stay on the left, the
  * actions column stays on the right, every other column scrolls.
  */
-export type MobileColumnRole = 'select' | 'title' | 'actions' | 'other';
+export type MobileColumnRole =
+  | 'select'
+  | 'title'
+  | 'actions'
+  | 'other'
+  | 'hidden';
 
-/** Phone pinning of a table by column id, set through `withMeta({ mobile: ... })`. */
+/**
+ * Phone layout of a table by column id, set through `withMeta({ mobile: ... })`: the pinned title
+ * and actions columns, and the columns that are not shown at all so the remaining ones fit the
+ * screen without scrolling under the pinned columns.
+ */
 export interface MobileTableLayout {
   title?: string;
   actions?: string;
+  hidden?: string[];
 }
 
 // @tanstack/table-core declares TableMeta as an empty interface and is only a transitive
@@ -47,6 +57,7 @@ export function getMobileRoles<D extends DefaultType>(
     }
 
     if (layout) {
+      if (layout.hidden?.includes(id)) return 'hidden';
       if (layout.title === id) return 'title';
       if (layout.actions === id) return 'actions';
       return 'other';

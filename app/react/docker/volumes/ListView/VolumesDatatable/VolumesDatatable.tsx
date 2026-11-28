@@ -75,6 +75,10 @@ export function VolumesDatatable({
         withMeta({
           table: 'volumes',
           isBrowseVisible,
+          // phones: name and stack only
+          mobile: {
+            hidden: ['Driver', 'Mount point', 'Created', 'Host', 'ownership'],
+          },
         }),
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}

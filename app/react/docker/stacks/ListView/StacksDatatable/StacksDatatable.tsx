@@ -9,6 +9,7 @@ import { useRepeater } from '@@/datatables/useRepeater';
 import { defaultGlobalFilterFn } from '@@/datatables/Datatable';
 import { withGlobalFilter } from '@@/datatables/extend-options/withGlobalFilter';
 import { mergeOptions } from '@@/datatables/extend-options/mergeOptions';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { withColumnFilters } from '@@/datatables/extend-options/withColumnFilters';
 
 import { isExternalStack, isOrphanedStack } from '../../view-models/utils';
@@ -68,6 +69,18 @@ export function StacksDatatable({
         ),
       }}
       extendTableOptions={mergeOptions(
+        withMeta({
+          // phones: name and type only, the rest is on the details page
+          mobile: {
+            hidden: [
+              'imageNotification',
+              'creationDate',
+              'updateDate',
+              'control',
+              'ownership',
+            ],
+          },
+        }),
         withGlobalFilter(globalFilterFn),
         withColumnFilters(tableState.columnFilters, tableState.setColumnFilters)
       )}

@@ -15,6 +15,7 @@ import { TableSettingsMenu } from '@@/datatables';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
 import { useTableState } from '@@/datatables/useTableState';
 import { DeleteButton } from '@@/buttons/DeleteButton';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 
 import { useIsSwarm } from '../../proxy/queries/useInfo';
 
@@ -58,6 +59,22 @@ export function NetworksDatatable({ onRemove }: Props) {
       title="Networks"
       titleIcon={Network}
       dataset={dataset || []}
+      extendTableOptions={withMeta({
+        // phones: name and stack only
+        mobile: {
+          hidden: [
+            'Driver',
+            'Attachable',
+            'IPAM_Driver',
+            'IPV4 IPAM Subnet',
+            'IPV4 IPAM Gateway',
+            'IPV6 IPAM Subnet',
+            'IPV6 IPAM Gateway',
+            'NodeName',
+            'ownership',
+          ],
+        },
+      })}
       columns={columns}
       isLoading={datasetQuery.isLoading}
       getRowCanExpand={({ original: item }) =>

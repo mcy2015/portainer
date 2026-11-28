@@ -35,8 +35,14 @@ describe('getMobileRoles', () => {
     ).toEqual(['title', 'actions', 'other']);
   });
 
-  it('follows the declared layout', () => {
-    const meta = { mobile: { title: 'name', actions: 'actions' } };
+  it('follows the declared layout and hides the columns it lists as hidden', () => {
+    const meta = {
+      mobile: {
+        title: 'name',
+        actions: 'actions',
+        hidden: ['stack'],
+      },
+    };
 
     expect(
       getMobileRoles([
@@ -44,8 +50,9 @@ describe('getMobileRoles', () => {
         item('name', undefined, meta),
         item('state', undefined, meta),
         item('actions', undefined, meta),
+        item('stack', undefined, meta),
       ])
-    ).toEqual(['select', 'title', 'other', 'actions']);
+    ).toEqual(['select', 'title', 'other', 'actions', 'hidden']);
   });
 
   it('returns no roles for an empty row', () => {

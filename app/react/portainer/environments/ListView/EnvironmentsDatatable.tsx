@@ -6,6 +6,7 @@ import { useGroups } from '@/react/portainer/environments/environment-groups/que
 
 import { Datatable } from '@@/datatables';
 import { createPersistedStore } from '@@/datatables/types';
+import { withMeta } from '@@/datatables/extend-options/withMeta';
 import { AddButton, Button } from '@@/buttons';
 import { useTableState } from '@@/datatables/useTableState';
 
@@ -59,6 +60,10 @@ export function EnvironmentsDatatable({
       title="Environments"
       titleIcon={HardDrive}
       dataset={environmentsWithGroups}
+      extendTableOptions={withMeta({
+        // phones: the URL, the group and the manage-access button are on the details page
+        mobile: { hidden: ['URL', 'GroupName', 'Actions'] },
+      })}
       columns={columns}
       settingsManager={tableState}
       isServerSidePagination
