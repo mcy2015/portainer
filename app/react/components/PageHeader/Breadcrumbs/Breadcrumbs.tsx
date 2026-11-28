@@ -30,8 +30,7 @@ export function Breadcrumbs({ breadcrumbs }: Props) {
       <ChevronRight className="h-3 w-3" aria-hidden="true" />
       {breadcrumbsArray.map((crumb, index) => (
         <Fragment key={index}>
-          {/* long names (ids, image refs) end with an ellipsis instead of pushing the menus away */}
-          <span className="min-w-0 truncate">{renderCrumb(crumb)}</span>
+          <span>{renderCrumb(crumb)}</span>
           {index !== breadcrumbsArray.length - 1 && (
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
           )}
