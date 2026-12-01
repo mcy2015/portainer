@@ -221,6 +221,35 @@ html.mobile-drawer-open {
     align-items: center;
   }
 
+  /* the notifications menu of the page header: @reach/menu-button portals the popover to <body> and
+     anchors it at the bell's left edge with an inline `left` / `top`, only moving a menu that fits on
+     the other side of its button. The 500px list fits on neither side of a phone and ran off the right
+     edge and under the tab bar. The popover box now spans the on-screen viewport (`left` overrides the
+     inline style; not `100%` wide: the containing block grows with overflowing content, see
+     useAppViewport.ts) and is stretched down to the tab bar: the list inside it is capped at the box
+     height and takes what it needs - the title row and the "view all" link stay, the notifications
+     (the only scrollable part) shrink and scroll. The box is transparent and lets taps through to the
+     page, which closes the menu like any tap outside */
+  [data-reach-popover]:has(> [data-cy='notificationsMenu']) {
+    left: 8px !important;
+    width: calc(min(var(--app-viewport-width, 100%), 100%) - 16px);
+    bottom: calc(max(0px, 100% - var(--app-viewport-height, 100%)) + var(--mobile-tabbar-height) + 8px);
+    pointer-events: none;
+  }
+
+  [data-reach-popover] > [data-cy='notificationsMenu'] {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    max-height: 100%;
+    pointer-events: auto;
+  }
+
+  [data-reach-popover] > [data-cy='notificationsMenu'] > :first-child,
+  [data-reach-popover] > [data-cy='notificationsMenu'] > :last-child {
+    flex-shrink: 0;
+  }
+
   /* the clear button of a search field, native selects, the business feature badge */
   [data-cy$='-clear-button'],
   select {
