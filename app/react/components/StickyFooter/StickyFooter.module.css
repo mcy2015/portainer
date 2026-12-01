@@ -20,9 +20,9 @@
   .actionBar,
   :global(#page-wrapper.open) .actionBar {
     right: auto;
-    /* pinned to the viewport, not the containing block: page overflow would otherwise push the footer off screen (see useAppViewport.ts) */
-    width: var(--app-viewport-width, 100%);
+    /* pinned to the on-screen viewport, not the containing block of fixed elements: page overflow and the browser toolbar would otherwise push the footer off screen (see useAppViewport.ts) */
+    width: min(var(--app-viewport-width, 100%), 100%);
     left: 0;
-    bottom: calc(100% - var(--app-viewport-height, 100%) + var(--mobile-tabbar-height, 0px) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(max(0px, 100% - var(--app-viewport-height, 100%)) + var(--mobile-tabbar-height, 0px) + env(safe-area-inset-bottom, 0px));
   }
 }

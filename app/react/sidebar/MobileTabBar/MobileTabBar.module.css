@@ -1,11 +1,11 @@
 .root {
   position: fixed;
   right: auto;
-  /* pinned to the viewport, not the containing block: page overflow would otherwise push the bar off screen (see useAppViewport.ts) */
-  bottom: calc(100% - var(--app-viewport-height, 100%));
+  /* pinned to the on-screen viewport, not the containing block of fixed elements: that grows with page overflow and follows the browser toolbar (see useAppViewport.ts); max(): never below it */
+  bottom: max(0px, calc(100% - var(--app-viewport-height, 100%)));
   left: 0;
   z-index: 30;
-  width: var(--app-viewport-width, 100%);
+  width: min(var(--app-viewport-width, 100%), 100%);
   height: calc(var(--mobile-tabbar-height, 56px) + env(safe-area-inset-bottom, 0px));
   /* keep the tabs out of the Android gesture area */
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
