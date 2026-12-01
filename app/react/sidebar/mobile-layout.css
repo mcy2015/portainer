@@ -18,10 +18,19 @@
     --font-family-app: system-ui, -apple-system, 'MiSans', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
   }
 
-  /* keep the last elements of every page reachable above the tab bar
-     (pages without a sidebar - login, logout, setup - have no tab bar) */
+  /* keep the last elements of every page reachable above the tab bar (pages without a sidebar -
+     login, logout, setup - have no tab bar). #view is 100% high and long pages overflow it, so the
+     padding of #content-wrapper (which keeps 100%-high pages clear of the tab bar) never follows
+     them: an in-flow block after the page does */
   html.mobile-tabbar-present #content-wrapper {
     padding-bottom: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.mobile-tabbar-present #view::after {
+    content: '';
+    display: block;
+    height: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
   }
 
   /* smaller type than the desktop layout: the Tailwind sizes are in rem (text-sm 13px, text-xs 11px),
