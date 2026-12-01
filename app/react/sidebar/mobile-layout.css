@@ -13,12 +13,36 @@
 @media only screen and (max-width: 991.98px) {
   :root {
     --mobile-tabbar-height: 56px;
+    /* the device font (MiSans on Xiaomi, Roboto on Pixels, ...) instead of the bundled Inter:
+       nothing uses 'Inter' in the mobile layout, so it is not downloaded */
+    --font-family-app: system-ui, -apple-system, 'MiSans', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
   }
 
   /* keep the last elements of every page reachable above the tab bar
      (pages without a sidebar - login, logout, setup - have no tab bar) */
   html.mobile-tabbar-present #content-wrapper {
     padding-bottom: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* smaller type than the desktop layout: the Tailwind sizes are in rem (text-sm 13px, text-xs 11px),
+     Bootstrap 3 and rdash pin theirs in px. Inputs keep 16px (iOS zooms the page on a smaller focused input) */
+  html {
+    font-size: 15px;
+  }
+
+  body,
+  .btn,
+  .widget .widget-body table thead * {
+    font-size: 13px;
+  }
+
+  .btn-sm,
+  .btn-xs {
+    font-size: 12px;
+  }
+
+  .btn-lg {
+    font-size: 16px;
   }
 }
 

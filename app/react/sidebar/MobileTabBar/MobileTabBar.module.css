@@ -28,6 +28,8 @@
 }
 
 .label {
+  /* px on purpose: the navigation labels do not shrink with the smaller type of the mobile layout */
+  font-size: 12px;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

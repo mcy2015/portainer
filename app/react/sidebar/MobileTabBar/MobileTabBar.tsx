@@ -72,7 +72,7 @@ export function MobileTabBarView({
         const content = (
           <>
             <Icon icon={tab.icon} size="lg" />
-            <span className={clsx(styles.label, 'text-xs leading-none')}>
+            <span className={clsx(styles.label, 'leading-none')}>
               {tab.label}
             </span>
           </>

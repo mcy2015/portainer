@@ -22,11 +22,11 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        sans: ['var(--font-family-app)', ...defaultTheme.fontFamily.sans],
       },
       fontSize: {
-        // html is pinned to 16px, so this is exactly 10px.
-        '2xs': ['0.625rem', { lineHeight: '0.875rem' }],
+        // in px: html is 16px on desktops but smaller in the mobile layout
+        '2xs': ['10px', { lineHeight: '0.875rem' }],
       },
       animation: {
         'spin-slow': 'spin 2s linear infinite',
